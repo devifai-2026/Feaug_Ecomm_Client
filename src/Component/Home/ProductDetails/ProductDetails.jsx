@@ -276,6 +276,29 @@ const ProductDetails = () => {
     }
   };
 
+  const handleShare = () => {
+    if (!product) return;
+    const productUrl = `${window.location.origin}/product/${product._id}`;
+
+    navigator.clipboard
+      .writeText(productUrl)
+      .then(() => {
+        toast.success("Link copied to clipboard!", {
+          icon: "🔗",
+          style: {
+            borderRadius: "8px",
+            background: "#111",
+            color: "#fff",
+            padding: "12px 16px",
+          },
+        });
+      })
+      .catch((err) => {
+        console.error("Could not copy text: ", err);
+        toast.error("Failed to copy link");
+      });
+  };
+
   const handleMouseMove = (e) => {
     if (!imgRef.current) return;
     const { left, top, width, height } = imgRef.current.getBoundingClientRect();
@@ -950,7 +973,11 @@ const ProductDetails = () => {
                       <BsHeart className="text-xl" />
                     )}
                   </button>
-                  <button className="p-2 hover:bg-gray-50 transition-all duration-300 hover:scale-110">
+                  <button
+                    onClick={handleShare}
+                    className="p-2 hover:bg-gray-50 transition-all duration-300 hover:scale-110"
+                    title="Share product"
+                  >
                     <BsShare className="text-xl text-gray-600 hover:text-blue-500" />
                   </button>
                 </div>
@@ -958,26 +985,28 @@ const ProductDetails = () => {
             </div>
 
             <div className="space-y-6">
-              <div className="flex items-center justify-between">
-                <span className="text-gray-700 font-medium">Quantity:</span>
-                <div className="flex items-center border border-gray-200">
-                  <button
-                    onClick={decreaseQuantity}
-                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 font-bold"
-                  >
-                    -
-                  </button>
-                  <span className="px-6 py-2 font-bold min-w-[50px] text-center">
-                    {quantity}
-                  </span>
-                  <button
-                    onClick={increaseQuantity}
-                    className="px-4 py-2 text-gray-600 hover:bg-gray-100 font-bold"
-                  >
-                    +
-                  </button>
+              {isProductInCart && (
+                <div className="flex items-center justify-between animate-fadeIn">
+                  <span className="text-gray-700 font-medium">Quantity:</span>
+                  <div className="flex items-center border border-gray-200">
+                    <button
+                      onClick={decreaseQuantity}
+                      className="px-4 py-2 text-gray-600 hover:bg-gray-100 font-bold"
+                    >
+                      -
+                    </button>
+                    <span className="px-6 py-2 font-bold min-w-[50px] text-center">
+                      {quantity}
+                    </span>
+                    <button
+                      onClick={increaseQuantity}
+                      className="px-4 py-2 text-gray-600 hover:bg-gray-100 font-bold"
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="flex gap-4">
                 <button
