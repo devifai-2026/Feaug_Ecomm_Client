@@ -1,10 +1,38 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import topBanner from "../../assets/About/topBanner.png";
-import bottomBanner from "../../assets/About/bottomBanner.jpg";
+import bannerApi from "../../apis/bannerApi";
+import placeholder from "../../assets/placeholder.svg";
 
 const About = () => {
   const navigate = useNavigate();
+
+  // Managed in Admin > Banners (page "about", positions "top" / "bottom")
+  const [topBanner, setTopBanner] = useState(null);
+  const [bottomBanner, setBottomBanner] = useState(null);
+
+  useEffect(() => {
+    const primaryImage = (banners) => {
+      const banner = (banners || [])[0];
+      if (!banner || !banner.images?.length) return null;
+      const image =
+        banner.images.find((i) => i.isPrimary) || banner.images[0];
+      return image?.url || null;
+    };
+
+    bannerApi.getBannersByPage({
+      page: "about",
+      position: "top",
+      onSuccess: (res) => setTopBanner(primaryImage(res.data?.banners)),
+      onError: () => setTopBanner(null),
+    });
+
+    bannerApi.getBannersByPage({
+      page: "about",
+      position: "bottom",
+      onSuccess: (res) => setBottomBanner(primaryImage(res.data?.banners)),
+      onError: () => setBottomBanner(null),
+    });
+  }, []);
 
   const values = [
     {
@@ -65,8 +93,9 @@ const About = () => {
       <section className="relative w-full">
         <img
           className="w-full h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[80vh] object-cover"
-          src={topBanner}
+          src={topBanner || placeholder}
           alt="About us banner"
+          onError={(e) => { e.target.src = placeholder; }}
         />
         <div className="absolute inset-0 bg-black/10"></div>
       </section>
@@ -196,8 +225,9 @@ const About = () => {
       <section className="relative w-full">
         <img
           className="w-full h-[50vh] sm:h-[60vh] md:h-[70vh] object-cover"
-          src={bottomBanner}
+          src={bottomBanner || placeholder}
           alt="Craftsmanship showcase"
+          onError={(e) => { e.target.src = placeholder; }}
         />
         <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
           <div className="text-center px-6">

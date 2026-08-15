@@ -107,11 +107,11 @@ const authApi = {
       onError,
     }),
 
-  // Reset Password
-  resetPassword: ({ token, password, setLoading, onSuccess, onError }) =>
-    apiCall.patch({
-      route: `/auth/reset-password/${token}`,
-      payload: { password },
+  // Reset Password — the backend verifies an emailed OTP, not a URL token
+  resetPassword: ({ email, otp, password, setLoading, onSuccess, onError }) =>
+    apiCall.post({
+      route: '/auth/reset-password',
+      payload: { email, otp, password },
       setLoading,
       onSuccess,
       onError,

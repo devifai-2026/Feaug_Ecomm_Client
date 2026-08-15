@@ -1,63 +1,43 @@
 import React, { useState, useEffect } from "react";
 import bannerApi from '../../apis/bannerApi';
-import one from "../../assets/TopFooter/one.webp";
-import two from "../../assets/TopFooter/two.png";
-import three from "../../assets/TopFooter/three.webp";
-import four from "../../assets/TopFooter/four.webp";
+import placeholder from "../../assets/placeholder.svg";
+
+const ANIMATIONS = [
+  { aos: "zoom-in", delay: "100" },
+  { aos: "fade-up", delay: "200" },
+  { aos: "fade-down", delay: "300" },
+  { aos: "zoom-out", delay: "400" },
+];
 
 const TopFooter = () => {
-  const defaultCategories = [
-    {
-      image: one,
-      name: "Engagement Rings",
-      aos: "zoom-in",
-      delay: "100"
-    },
-    {
-      image: two,
-      name: "Wedding Bands",
-      aos: "fade-up",
-      delay: "200"
-    },
-    {
-      image: three,
-      name: "Diamond Jewelry",
-      aos: "fade-down",
-      delay: "300"
-    },
-    {
-      image: four,
-      name: "Luxury Collection",
-      aos: "zoom-out",
-      delay: "400"
-    }
-  ];
-
-  const [categories, setCategories] = useState(defaultCategories);
+  const [categories, setCategories] = useState([]);
 
   useEffect(() => {
+    // page=home / position=bottom — a slot of its own. This used to read
+    // position=sidebar, which is the BestSeller sale banner's slot, so the two
+    // sections fought over the same admin record.
     bannerApi.getBannersByPage({
       page: 'home',
-      position: 'sidebar',
+      position: 'bottom',
       onSuccess: (response) => {
-        if (response.data?.banners?.length) {
-          const bannerImages = response.data.banners
-            .flatMap(banner => banner.images || []);
-          if (bannerImages.length) {
-            setCategories(prev =>
-              prev.map((cat, idx) => ({
-                ...cat,
-                image: bannerImages[idx]?.url || cat.image,
-              }))
-            );
-          }
-        }
+        const images = (response.data?.banners || [])
+          .flatMap(banner => banner.images || [])
+          .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0));
+
+        setCategories(
+          images.map((image, idx) => ({
+            image: image.url,
+            name: image.title || image.alt || "",
+            ...ANIMATIONS[idx % ANIMATIONS.length],
+          }))
+        );
       },
-      onError: () => {
-        // Keep fallback images on error
-      },
+      onError: () => setCategories([]),
     });
   }, []);
+
+  // Nothing configured in admin yet — render nothing rather than stock art
+  if (!categories.length) return null;
 
   const instagramUrl = "https://www.instagram.com/feauag.official/";
 
@@ -75,10 +55,11 @@ const TopFooter = () => {
           data-aos-delay={category.delay}
           onClick={openInstagram}
         >
-          <img 
-            className="w-full h-64 object-cover transition-all duration-500 group-hover:scale-110" 
-            src={category.image} 
-            alt={category.name} 
+          <img
+            className="w-full h-64 object-cover transition-all duration-500 group-hover:scale-110"
+            src={category.image || placeholder}
+            alt={category.name}
+            onError={(e) => { e.target.src = placeholder; }}
           />
           
           {/* Mobile & Tablet: Show Instagram name */}
