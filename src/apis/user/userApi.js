@@ -4,11 +4,14 @@ import { getGuestId } from "../../helpers/guest/guestId";
 
 // Helper to store user data in localStorage (aligned with helpers pattern)
 const storeUserData = (responseData) => {
-  // Backend response after normalization: { status, success, token, data: { user } }
+  // Backend response after normalization:
+  // { status, success, token, refreshToken, data: { user, tokens } }
   if (responseData.token && responseData.data?.user) {
     const userData = {
       ...responseData.data.user,
       token: responseData.token,
+      refreshToken:
+        responseData.refreshToken || responseData.data?.tokens?.refreshToken,
     };
     localStorage.setItem('user', JSON.stringify(userData));
     localStorage.setItem('token', responseData.token);
@@ -258,12 +261,11 @@ const userApi = {
         refreshToken: user?.refreshToken,
       });
 
-      // Store new token if present in response
-      if (response.data.success && response.data.data?.tokens) {
-        updateStoredToken(
-          response.data.data.tokens.accessToken,
-          response.data.data.tokens.refreshToken
-        );
+      // Store new token if present in response. axiosInstance does not add the
+      // `success` field that request.js synthesises, so check `status` too.
+      const tokens = response.data.data?.tokens;
+      if ((response.data.status === "success" || response.data.success) && tokens) {
+        updateStoredToken(tokens.accessToken, tokens.refreshToken);
       }
 
       return response.data;

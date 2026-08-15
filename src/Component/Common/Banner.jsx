@@ -50,7 +50,7 @@ const Banner = ({
     const defaultBanner = {
         title: "DISCOVER SPARKLE WITH STYLE",
         subheader: "Whether casual or formal, find the perfect jewelry for every occasion.",
-        images: [{ url: new URL('../../assets/Banner/one.png', import.meta.url).href }],
+        images: [{ url: new URL('../../assets/placeholder.svg', import.meta.url).href }],
         buttonText: "Shop Now",
         redirectUrl: "/categories",
         buttonColor: "#000000",

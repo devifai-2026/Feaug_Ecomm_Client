@@ -25,14 +25,19 @@ export const refreshAccessToken = async () => {
             throw new Error(data.message || "Failed to refresh token");
         }
 
-        if (data.success && data.data) {
+        // This is a raw fetch, so the `success` field added by request.js is
+        // absent here — the backend's own field is `status: 'success'`.
+        const accessToken = data.data?.tokens?.accessToken || data.token;
+
+        if ((data.status === "success" || data.success) && accessToken) {
             const updatedUser = {
                 ...user,
-                token: data.data.tokens.accessToken,
-                refreshToken: data.data.tokens.refreshToken || user.refreshToken,
+                token: accessToken,
+                refreshToken:
+                    data.data?.tokens?.refreshToken || data.refreshToken || user.refreshToken,
             };
             localStorage.setItem("user", JSON.stringify(updatedUser));
-            return data.data.tokens.accessToken;
+            return accessToken;
         } else {
             throw new Error("Invalid response from refresh endpoint");
         }

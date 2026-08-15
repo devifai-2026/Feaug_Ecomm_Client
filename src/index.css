@@ -9,6 +9,22 @@
     font-family: "Passenger Display", serif;
   }
 
+  /* AOS entrance animations (fade-left / fade-right) translate elements
+     outside the viewport before settling. Without clipping, that widens the
+     document and the page scrolls sideways — most visibly on mobile.
+     overflow-x on html/body alone does not reliably clip (it propagates to
+     the viewport), so the app container carries it too. */
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+  }
+
+  #root {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
   h1,
   h2,
   h3,

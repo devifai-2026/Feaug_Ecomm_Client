@@ -14,11 +14,7 @@ import {
 } from "react-icons/bs";
 import toast from "react-hot-toast";
 import RelatedProducts from "./RelatedProduct";
-import BigImg from "../../../assets/ProductDetails/DetailsMainImg.webp";
-import sone from "../../../assets/ProductDetails/sone.webp";
-import stwo from "../../../assets/ProductDetails/stwo.webp";
-import sthree from "../../../assets/ProductDetails/sthree.webp";
-import sfour from "../../../assets/ProductDetails/sfour.webp";
+import placeholder from "../../../assets/placeholder.svg";
 import { useWishlist } from "../../Context/WishlistContext";
 import { useCart } from "../../Context/CartContext";
 
@@ -739,7 +735,7 @@ const ProductDetails = () => {
   const productImages =
     product?.images?.length > 0
       ? product?.images.map((img) => img.url || img)
-      : [BigImg];
+      : [placeholder];
 
   return (
     <div className="min-h-screen bg-white">
@@ -1067,7 +1063,7 @@ const ProductDetails = () => {
               {/* Current Product */}
               <div className="flex items-center gap-3 bg-white rounded-xl p-3 border border-gray-100 flex-1 min-w-0">
                 <img
-                  src={product.images?.[0]?.url || BigImg}
+                  src={product.images?.[0]?.url || placeholder}
                   alt={product.name}
                   className="w-16 h-16 object-cover rounded-lg flex-shrink-0"
                 />
@@ -1089,7 +1085,7 @@ const ProductDetails = () => {
                 onClick={() => navigate(`/product/${relatedProducts[0].slug || relatedProducts[0]._id}`)}
               >
                 <img
-                  src={relatedProducts[0].images?.[0]?.url || BigImg}
+                  src={relatedProducts[0].images?.[0]?.url || placeholder}
                   alt={relatedProducts[0].name}
                   className="w-16 h-16 object-cover rounded-lg flex-shrink-0"
                 />
@@ -1111,7 +1107,7 @@ const ProductDetails = () => {
                 onClick={() => navigate(`/product/${relatedProducts[1].slug || relatedProducts[1]._id}`)}
               >
                 <img
-                  src={relatedProducts[1].images?.[0]?.url || BigImg}
+                  src={relatedProducts[1].images?.[0]?.url || placeholder}
                   alt={relatedProducts[1].name}
                   className="w-16 h-16 object-cover rounded-lg flex-shrink-0"
                 />

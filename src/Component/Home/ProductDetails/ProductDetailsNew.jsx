@@ -15,11 +15,7 @@ import {
 import { MdOutlineCurrencyRupee } from "react-icons/md";
 import toast from "react-hot-toast";
 import RelatedProducts from "./RelatedProduct";
-import BigImg from "../../../assets/ProductDetails/DetailsMainImg.webp";
-import sone from "../../../assets/ProductDetails/sone.webp";
-import stwo from "../../../assets/ProductDetails/stwo.webp";
-import sthree from "../../../assets/ProductDetails/sthree.webp";
-import sfour from "../../../assets/ProductDetails/sfour.webp";
+import placeholder from "../../../assets/placeholder.svg";
 import { useWishlist } from "../../Context/WishlistContext";
 import { useCart } from "../../Context/CartContext";
 
@@ -709,7 +705,7 @@ const ProductDetails = () => {
   const productImages =
     product?.images?.length > 0
       ? product?.images.map((img) => img.url || img)
-      : [BigImg];
+      : [placeholder];
 
   return (
     <div className="min-h-screen bg-white">

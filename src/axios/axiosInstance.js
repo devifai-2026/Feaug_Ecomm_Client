@@ -1,8 +1,13 @@
 // utils/axiosInstance.js
 import axios from "axios";
 
+import { BASE_URL } from "../environments";
+
 const axiosInstance = axios.create({
-  baseURL: "http://127.0.0.1:5001/api/v1", // Backend API URL
+  // Shares one origin with the apiCall helper. These used to disagree —
+  // 127.0.0.1 here vs localhost there — which are distinct origins to the
+  // browser for cookies and CORS.
+  baseURL: BASE_URL,
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",

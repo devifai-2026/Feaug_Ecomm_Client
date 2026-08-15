@@ -1,9 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import banner from "../../assets/Banner/one.png";
-import banneTwo from "../../assets/Banner/two.png";
-import bannerThree from "../../assets/Banner/three.png";
-import bannerFour from "../../assets/Banner/four.png";
 import {
   LuUserRound,
   LuChevronDown,
@@ -24,12 +20,7 @@ import {
 } from "react-icons/md";
 import { FaArrowRightLong, FaRegHeart } from "react-icons/fa6";
 import { useCart } from "../Context/CartContext";
-import one from "../../assets/Navbar/eightAngle.webp";
-import two from "../../assets/Navbar/fiveAngle.jpg";
-import three from "../../assets/Navbar/oneAngle.webp";
-import four from "../../assets/Navbar/sixAngle.avif";
-import five from "../../assets/Navbar/threeAngle.webp";
-import six from "../../assets/Navbar/twoAngle.webp";
+import placeholder from "../../assets/placeholder.svg";
 import bannerApi from "../../apis/bannerApi";
 import categoryApi from "../../apis/categoryApi";
 import productApi from "../../apis/productApi";
@@ -51,9 +42,9 @@ const Navbar = () => {
   const [isCategoriesOpen, setIsCategoriesOpen] = useState(false);
   const [isMobileCategoriesOpen, setIsMobileCategoriesOpen] = useState(false);
   const [isCategoriesLoading, setIsCategoriesLoading] = useState(true);
-  const [categories, setCategories] = useState([
-    { name: "All Jewellery", image: one, path: "/categories" },
-  ]);
+  const [categories, setCategories] = useState([]);
+  // Mega-menu imagery, managed in Admin > Banners (page "home", position "menu")
+  const [menuImages, setMenuImages] = useState([]);
 
   // Carousel state
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -67,35 +58,9 @@ const Navbar = () => {
   // Get cart from context
   const { getTotalUniqueItems, fetchCartFromApi } = useCart();
 
-  // Carousel content state
-  const [carouselSlides, setCarouselSlides] = useState([
-    {
-      title: "Discover Sparkle",
-      subtitle: "With Style",
-      description:
-        "Whether casual or formal, find the perfect jewelry for every occasion.",
-      background: banner,
-    },
-    {
-      title: "Elegant Collection",
-      subtitle: "Timeless Beauty",
-      description: "Explore our exclusive range of handcrafted jewelry pieces.",
-      background: banneTwo,
-    },
-    {
-      title: "Luxury Redefined",
-      subtitle: "Premium Quality",
-      description:
-        "Experience the finest craftsmanship in every piece we create.",
-      background: bannerThree,
-    },
-    {
-      title: "Special Offers",
-      subtitle: "Limited Edition",
-      description: "Don't miss out on our exclusive seasonal collections.",
-      background: bannerFour,
-    },
-  ]);
+  // Carousel content state — populated from Admin > Banners
+  // (page "home", position "top"). No static slides.
+  const [carouselSlides, setCarouselSlides] = useState([]);
 
   // Refs for dropdowns
   const dropdownRef = useRef(null);
@@ -369,10 +334,27 @@ const Navbar = () => {
     return location.pathname === path;
   };
 
+  // Mega-menu imagery — used for the "All Jewellery" tile and as the fallback
+  // for any category the admin has not given its own image.
+  useEffect(() => {
+    bannerApi.getBannersByPage({
+      page: "home",
+      position: "menu",
+      onSuccess: (response) => {
+        const images = (response.data?.banners || [])
+          .flatMap((b) => b.images || [])
+          .sort((a, b) => (a.displayOrder || 0) - (b.displayOrder || 0))
+          .map((i) => i.url)
+          .filter(Boolean);
+        setMenuImages(images);
+      },
+      onError: () => setMenuImages([]),
+    });
+  }, []);
+
   // Fetch categories from API — admin controls which categories show
   useEffect(() => {
-    const fallbackImages = [one, two, three, four, five, six];
-    categoryApi.getAdminCategories({
+    categoryApi.getAllCategories({
       setLoading: setIsCategoriesLoading,
       onSuccess: (response) => {
         if (response.success && response.data?.categories) {
@@ -384,11 +366,18 @@ const Navbar = () => {
               image:
                 (cat.image && cat.image !== "default-category.jpg"
                   ? cat.image
-                  : null) || fallbackImages[index % fallbackImages.length],
+                  : null) ||
+                // menuImages[0] is reserved for the "All Jewellery" tile
+                menuImages[(index + 1) % Math.max(menuImages.length, 1)] ||
+                placeholder,
               path: "/categories",
             }));
           setCategories([
-            { name: "All Jewellery", image: one, path: "/categories" },
+            {
+              name: "All Jewellery",
+              image: menuImages[0] || placeholder,
+              path: "/categories",
+            },
             ...fetchedCategories,
           ]);
         }
@@ -397,15 +386,19 @@ const Navbar = () => {
         console.error("Failed to fetch categories:", err);
       },
     });
-  }, []);
+  }, [menuImages]);
 
   // Fetch carousel slides from API
   useEffect(() => {
     if (!isHomePage) return;
 
+    // bannerType pins this to the "Homepage Top Carousel" preset. The
+    // promotional card and flash sale also live at home/top and would
+    // otherwise be pulled in as extra slides.
     bannerApi.getBannersByPage({
       page: "home",
       position: "top",
+      bannerType: "header",
       onSuccess: (response) => {
         if (
           response.status === "success" &&
@@ -450,6 +443,8 @@ const Navbar = () => {
   useEffect(() => {
     if (!isHomePage) return;
 
+    if (carouselSlides.length < 2) return;
+
     const interval = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % carouselSlides.length);
     }, 5000);
@@ -475,10 +470,12 @@ const Navbar = () => {
   };
 
   const nextSlide = () => {
+    if (!carouselSlides.length) return;
     setCurrentSlide((prev) => (prev + 1) % carouselSlides.length);
   };
 
   const prevSlide = () => {
+    if (!carouselSlides.length) return;
     setCurrentSlide(
       (prev) => (prev - 1 + carouselSlides.length) % carouselSlides.length,
     );
@@ -846,9 +843,10 @@ const Navbar = () => {
                       >
                         <div className="w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-transparent group-hover:border-[#C19A6B] transition-all duration-300 bg-gray-50">
                           <img
-                            src={category.image}
+                            src={category.image || placeholder}
                             alt={category.name}
                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                            onError={(e) => { e.target.src = placeholder; }}
                           />
                         </div>
                         <span className="mt-2 text-xs font-medium text-gray-600 group-hover:text-[#C19A6B] transition-colors duration-200 tracking-wide text-center whitespace-nowrap">
@@ -1033,8 +1031,11 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu - Smooth Slide In */}
+        {/* overflow-hidden is load-bearing: the drawer below parks off-screen
+            via translate-x-full, and without clipping it widens the document
+            and gives every page a horizontal scrollbar on mobile. */}
         <div
-          className={`lg:hidden fixed inset-0 z-40 transition-all duration-300 ease-in-out ${
+          className={`lg:hidden fixed inset-0 z-40 overflow-hidden transition-all duration-300 ease-in-out ${
             isMobileMenuOpen ? "visible" : "invisible"
           }`}
         >
@@ -1231,7 +1232,7 @@ const Navbar = () => {
               className={`absolute inset-0 bg-cover bg-center bg-no-repeat transition-opacity duration-1000 ease-in-out ${
                 index === currentSlide ? "opacity-100" : "opacity-0"
               }`}
-              style={{ backgroundImage: `url(${slide.background})` }}
+              style={{ backgroundImage: `url(${slide.background || placeholder})` }}
             >
               {/* Overlay */}
               <div className="absolute inset-0 bg-black bg-opacity-30"></div>
