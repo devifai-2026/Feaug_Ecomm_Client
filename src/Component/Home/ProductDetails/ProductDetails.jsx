@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link, useLocation } from "react-router-dom";
 import {
   BsArrowLeft,
@@ -21,6 +21,7 @@ import { useCart } from "../../Context/CartContext";
 import productApi from "../../../apis/productApi";
 import reviewApi from "../../../apis/reviewApi";
 import userApi from "../../../apis/user/userApi";
+import settingsApi from "../../../apis/settingsApi";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -33,6 +34,9 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [activeTab, setActiveTab] = useState("DESCRIPTION");
+  // Free-shipping threshold is admin-configurable; read it instead of printing
+  // a hardcoded number that silently drifts from what checkout actually charges.
+  const [storeSettings, setStoreSettings] = useState(null);
   const [isHovering, setIsHovering] = useState(false);
   const [zoomPos, setZoomPos] = useState({ x: 0, y: 0 });
   const [viewCount, setViewCount] = useState(40);
@@ -380,6 +384,38 @@ const ProductDetails = () => {
       setIsSubmittingReview(false);
     }
   };
+
+  // Tabs are admin-configurable (enable/disable + custom label). Keys stay
+  // stable so renderTabContent()'s switch is unaffected by relabelling.
+  const tabConfig = storeSettings?.productTabs;
+  // Memoised: a fresh array each render would retrigger the effect below
+  // on every paint.
+  const visibleTabs = useMemo(
+    () =>
+      [
+        { key: "DESCRIPTION", cfg: tabConfig?.description },
+        { key: "DETAILS", cfg: tabConfig?.details },
+        { key: "REVIEWS", cfg: tabConfig?.reviews },
+      ]
+        .filter(({ cfg }) => cfg?.enabled !== false)
+        .map(({ key, cfg }) => ({ key, label: cfg?.label || key })),
+    [tabConfig]
+  );
+
+  // If the active tab gets disabled in admin, fall back to the first visible
+  // one so the panel never renders empty.
+  useEffect(() => {
+    if (visibleTabs.length && !visibleTabs.some((t) => t.key === activeTab)) {
+      setActiveTab(visibleTabs[0].key);
+    }
+  }, [visibleTabs, activeTab]);
+
+  useEffect(() => {
+    settingsApi.getPublicSettings({
+      onSuccess: (data) => setStoreSettings(data?.data?.settings || null),
+      onError: () => setStoreSettings(null),
+    });
+  }, []);
 
   const cleanDescription = (content) => {
     if (!content) return "";
@@ -1030,18 +1066,18 @@ const ProductDetails = () => {
         <div className="mt-16" ref={reviewsSectionRef}>
           {/* Tab Headers */}
           <div className="flex justify-center border-b border-gray-200 mb-10">
-            {["DESCRIPTION", "DETAILS", "REVIEWS"].map((tab) => (
+            {visibleTabs.map(({ key, label }) => (
               <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
+                key={key}
+                onClick={() => setActiveTab(key)}
                 className={`px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] transition-all relative ${
-                  activeTab === tab
+                  activeTab === key
                     ? "text-gray-900"
                     : "text-gray-400 hover:text-gray-600"
                 }`}
               >
-                {tab}
-                {activeTab === tab && (
+                {label}
+                {activeTab === key && (
                   <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C19A6B]" />
                 )}
               </button>
@@ -1173,7 +1209,11 @@ const ProductDetails = () => {
             </div>
             <div>
               <p className="text-xs font-bold text-gray-900">Free Shipping</p>
-              <p className="text-[10px] text-gray-500">Orders above 5000</p>
+              <p className="text-[10px] text-gray-500">
+                {storeSettings?.freeShippingThreshold
+                  ? `Orders above ${storeSettings.freeShippingThreshold}`
+                  : "On eligible orders"}
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl">
