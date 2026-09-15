@@ -7,15 +7,14 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'playfair': ['"Playfair Display"', 'serif'],
-        'kalnia': ['"Kalnia"', 'serif'],
-        'inter': ['"Inter"', 'sans-serif'],
-        'passenger': ['"Passenger Display"', 'sans-serif'],
-        'sans': ['"Passenger Display"', 'sans-serif'],
-        'serif': ['"Passenger Display"', 'serif'],
+        // Poppins is the only family used across the UI. Every alias resolves
+        // to it so `font-sans`, `font-serif` and `font-poppins` cannot drift.
+        'poppins': ['"Poppins"', 'sans-serif'],
+        'sans': ['"Poppins"', 'sans-serif'],
+        'serif': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Poppins"', 'sans-serif'],
       },
   },
   },
   plugins: [],
 }
-

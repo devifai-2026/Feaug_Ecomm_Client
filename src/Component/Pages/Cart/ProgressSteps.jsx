@@ -21,9 +21,6 @@ export const ProgressSteps = ({ currentStep }) => {
                     ? "bg-gray-900 border-gray-900 text-white shadow-xl shadow-black/5"
                     : "bg-white border-gray-100 text-gray-300"
                 }`}
-                style={{
-                  fontFamily: "'Passenger Display', serif",
-                }}
               >
                 {currentStep > step.id ? (
                   <span className="text-sm font-bold tracking-widest text-[#C19A6B]">DONE</span>
