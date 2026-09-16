@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { API_ORIGIN_URL } from "../../../environments";
 import {
   FaArrowLeft,
   FaTruck,
@@ -64,9 +65,7 @@ const OrderDetails = () => {
             if (!imageUrl) return "https://via.placeholder.com/150";
             if (imageUrl.startsWith("http")) return imageUrl;
             // Prepend backend URL for relative paths
-            const backendUrl =
-              import.meta.env.VITE_API_URL || "http://localhost:5001";
-            return `${backendUrl}${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
+            return `${API_ORIGIN_URL}${imageUrl.startsWith("/") ? "" : "/"}${imageUrl}`;
           };
 
           const transformedOrder = {

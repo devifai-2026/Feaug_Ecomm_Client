@@ -18,21 +18,16 @@ const EMAILJS = {
   PUBLIC_KEY: "iQE_naBgJaNNB85To",
 };
 
-/* API origin.
-   Set VITE_API_URL to the backend origin — no trailing slash, no /api/v1 —
-   e.g. https://feauage-backend.vercel.app. When it is not set we fall back to
-   local dev, so a deployed build without the variable fails loudly in the
-   console rather than silently calling localhost. */
-const API_ORIGIN = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
+/* API origin — hardcoded on purpose, no environment variable involved.
+   The origin is chosen by where the page is served from: localhost talks to a
+   local backend, every other host talks to production. Change PRODUCTION_API_ORIGIN
+   here to repoint a deployment. */
+const PRODUCTION_API_ORIGIN = "https://feauage-backend.vercel.app";
+const LOCAL_API_ORIGIN = "http://localhost:5001";
 
-if (!API_ORIGIN && !isLocalhost) {
-  console.error(
-    "[config] VITE_API_URL is not set — API calls will target localhost and fail. " +
-      "Set it in the deployment environment and rebuild."
-  );
-}
+const API_ORIGIN = isLocalhost ? LOCAL_API_ORIGIN : PRODUCTION_API_ORIGIN;
 
-const BASE = `${API_ORIGIN || "http://localhost:5001"}/api/v1`;
+const BASE = `${API_ORIGIN}/api/v1`;
 
 const ENV_CONFIG = {
   local: { BASE_URL: BASE },
@@ -56,3 +51,7 @@ export const env = {
 };
 
 export const BASE_URL = env.BASE_URL;
+
+// Backend origin without the /api/v1 suffix — for building absolute URLs to
+// server-hosted assets (e.g. relative product image paths).
+export const API_ORIGIN_URL = API_ORIGIN;
