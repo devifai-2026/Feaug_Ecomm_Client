@@ -20,7 +20,7 @@ const EMAILJS = {
 
 /* API origin.
    Set VITE_API_URL to the backend origin — no trailing slash, no /api/v1 —
-   e.g. https://feauage-backend.onrender.com. When it is not set we fall back to
+   e.g. https://feauage-backend.vercel.app. When it is not set we fall back to
    local dev, so a deployed build without the variable fails loudly in the
    console rather than silently calling localhost. */
 const API_ORIGIN = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
