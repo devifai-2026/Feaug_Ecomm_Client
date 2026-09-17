@@ -407,7 +407,7 @@ const MyOrders = () => {
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="border border-gray-100 rounded-lg p-5 animate-pulse">
+              <div key={i} className="border border-gray-100 rounded-none p-5 animate-pulse">
                 <div className="h-8 bg-gray-100 w-16 mb-2 rounded"></div>
                 <div className="h-4 bg-gray-100 w-24 rounded"></div>
               </div>
@@ -415,7 +415,7 @@ const MyOrders = () => {
           </div>
           <div className="space-y-4">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="border border-gray-100 rounded-lg p-6 animate-pulse">
+              <div key={i} className="border border-gray-100 rounded-none p-6 animate-pulse">
                 <div className="h-5 bg-gray-100 w-32 mb-4 rounded"></div>
                 <div className="h-14 bg-gray-50 rounded"></div>
               </div>
@@ -453,10 +453,10 @@ const MyOrders = () => {
           {stats.map((stat, index) => (
             <div
               key={index}
-              className="bg-white/70 backdrop-blur-md border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group"
+              className="bg-white/70 backdrop-blur-md border border-gray-100 rounded-none p-6 shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 group"
             >
               <div className="flex flex-col gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#C19A6B]/10 flex items-center justify-center text-lg group-hover:bg-[#C19A6B] group-hover:text-white transition-colors duration-300">
+                <div className="w-10 h-10 rounded-none bg-[#C19A6B]/10 flex items-center justify-center text-lg group-hover:bg-[#C19A6B] group-hover:text-white transition-colors duration-300">
                   {stat.icon}
                 </div>
                 <div>
@@ -473,7 +473,7 @@ const MyOrders = () => {
         </div>
 
         {/* Search and Filters */}
-        <div className="bg-white/60 backdrop-blur-sm border border-gray-100 rounded-2xl p-5 mb-8 shadow-sm">
+        <div className="bg-white/60 backdrop-blur-sm border border-gray-100 rounded-none p-5 mb-8 shadow-sm">
           {/* Search Bar */}
           <div className="mb-6">
             <div className="relative group">
@@ -483,7 +483,7 @@ const MyOrders = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by order number or product name..."
-                className="w-full pl-11 pr-4 py-3 bg-white/80 border border-gray-100 rounded-xl text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C19A6B]/20 focus:border-[#C19A6B] transition-all"
+                className="w-full pl-11 pr-4 py-3 bg-white/80 border border-gray-100 rounded-none text-sm text-gray-900 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#C19A6B]/20 focus:border-[#C19A6B] transition-all"
               />
             </div>
           </div>
@@ -492,7 +492,7 @@ const MyOrders = () => {
           <div className="md:hidden mb-3">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className="w-full flex items-center justify-between p-3.5 bg-white border border-gray-100 rounded-xl"
+              className="w-full flex items-center justify-between p-3.5 bg-white border border-gray-100 rounded-none"
             >
               <div className="flex items-center gap-2">
                 <FaFilter className="text-[#C19A6B] text-xs" />
@@ -512,7 +512,7 @@ const MyOrders = () => {
                       setActiveFilter(filter.key);
                       setShowFilters(false);
                     }}
-                    className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 ${
+                    className={`px-4 py-2 rounded-none text-xs font-semibold transition-all duration-300 ${
                       activeFilter === filter.key
                         ? "bg-[#C19A6B] text-white shadow-lg shadow-[#C19A6B]/20 scale-105"
                         : "bg-white text-gray-500 border border-gray-100 hover:border-[#C19A6B]/40 hover:text-[#C19A6B]"
@@ -531,7 +531,7 @@ const MyOrders = () => {
               <button
                 key={filter.key}
                 onClick={() => setActiveFilter(filter.key)}
-                className={`px-5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all duration-300 ${
+                className={`px-5 py-2 rounded-none text-xs font-semibold tracking-wide transition-all duration-300 ${
                   activeFilter === filter.key
                     ? "bg-[#C19A6B] text-white shadow-lg shadow-[#C19A6B]/20 scale-105"
                     : "bg-white text-gray-500 border border-gray-100 hover:border-[#C19A6B]/40 hover:text-[#C19A6B] hover:shadow-sm"
@@ -546,7 +546,7 @@ const MyOrders = () => {
         {/* Orders List - Mobile Cards */}
         <div className="md:hidden space-y-4">
           {filteredOrders.length === 0 ? (
-            <div className="border border-gray-100 rounded-lg p-10 text-center">
+            <div className="border border-gray-100 rounded-none p-10 text-center">
               <FaBoxOpen className="text-3xl text-gray-200 mx-auto mb-4" />
               <h3 className="text-base font-medium text-gray-900 mb-1">
                 No orders found
@@ -559,7 +559,7 @@ const MyOrders = () => {
               {orders.length === 0 && (
                 <button
                   onClick={() => navigate("/categories")}
-                  className="mt-5 px-6 py-2 bg-[#C19A6B] text-white text-sm rounded-lg hover:bg-[#A9854F] transition-colors"
+                  className="mt-5 px-6 py-2 bg-[#C19A6B] text-white text-sm rounded-none hover:bg-[#A9854F] transition-colors"
                 >
                   Start Shopping
                 </button>
@@ -569,7 +569,7 @@ const MyOrders = () => {
             filteredOrders.map((order) => (
               <div
                 key={order.id}
-                className="bg-white/80 backdrop-blur-lg border border-gray-100 rounded-2xl shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md"
+                className="bg-white/80 backdrop-blur-lg border border-gray-100 rounded-none shadow-sm overflow-hidden transition-all duration-300 hover:shadow-md"
               >
                 {/* Order Header */}
                 <div
@@ -583,7 +583,7 @@ const MyOrders = () => {
                           {order.orderNo}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(order.status)}`}
+                          className={`px-2 py-0.5 rounded-none text-[10px] font-medium ${getStatusColor(order.status)}`}
                         >
                           {getStatusText(order.status)}
                         </span>
@@ -702,7 +702,7 @@ const MyOrders = () => {
                     <div className="grid grid-cols-2 gap-2">
                       <button
                         onClick={() => handleViewDetails(order)}
-                        className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium tracking-wide bg-[#C19A6B] text-white rounded-lg hover:bg-[#A9854F] transition-colors"
+                        className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium tracking-wide bg-[#C19A6B] text-white rounded-none hover:bg-[#A9854F] transition-colors"
                       >
                         <FaEye className="text-[10px]" />
                         View Details
@@ -712,7 +712,7 @@ const MyOrders = () => {
                         <>
                           {/* <button
                             onClick={() => handle(order)}
-                            className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs bg-blue-50 text-blue-600 rounded-lg font-medium border border-blue-100"
+                            className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs bg-blue-50 text-blue-600 rounded-none font-medium border border-blue-100"
                           >
                             <FaRedo className="text-[10px]" />
                             Reorder
@@ -721,7 +721,7 @@ const MyOrders = () => {
                             onClick={() =>
                               handleWriteReview(order.items[0]?.id)
                             }
-                            className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#C19A6B] rounded-lg border border-[#C19A6B]/30 hover:bg-[#C19A6B]/5 transition-colors"
+                            className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-[#C19A6B] rounded-none border border-[#C19A6B]/30 hover:bg-[#C19A6B]/5 transition-colors"
                           >
                             <FaStar className="text-[10px]" />
                             Review
@@ -732,7 +732,7 @@ const MyOrders = () => {
                       {order.status === "shipped" && (
                         <button
                           onClick={() => handleTrackOrder(order.id)}
-                          className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-green-700 rounded-lg border border-green-200 hover:bg-green-50 transition-colors col-span-2"
+                          className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-green-700 rounded-none border border-green-200 hover:bg-green-50 transition-colors col-span-2"
                         >
                           <FaTruck className="text-[10px]" />
                           Track Order
@@ -744,7 +744,7 @@ const MyOrders = () => {
                       ) && (
                         <button
                           onClick={() => handleCancelOrder(order.id)}
-                          className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-red-600 rounded-lg border border-red-200 hover:bg-red-50 transition-colors"
+                          className="flex items-center justify-center gap-2 px-3 py-2.5 text-xs font-medium text-red-600 rounded-none border border-red-200 hover:bg-red-50 transition-colors"
                         >
                           <FaTimesCircle className="text-[10px]" />
                           Cancel
@@ -759,7 +759,7 @@ const MyOrders = () => {
         </div>
 
         {/* Desktop Orders Table */}
-        <div className="hidden md:block bg-white/70 backdrop-blur-md border border-gray-100 rounded-2xl overflow-hidden shadow-sm">
+        <div className="hidden md:block bg-white/70 backdrop-blur-md border border-gray-100 rounded-none overflow-hidden shadow-sm">
           {filteredOrders.length === 0 ? (
             <div className="p-14 text-center">
               <FaBoxOpen className="text-3xl text-gray-200 mx-auto mb-4" />
@@ -774,7 +774,7 @@ const MyOrders = () => {
               {orders.length === 0 && (
                 <button
                   onClick={() => navigate("/categories")}
-                  className="mt-5 px-6 py-2 bg-[#C19A6B] text-white text-sm rounded-lg hover:bg-[#A9854F] transition-colors"
+                  className="mt-5 px-6 py-2 bg-[#C19A6B] text-white text-sm rounded-none hover:bg-[#A9854F] transition-colors"
                 >
                   Start Shopping
                 </button>
@@ -860,7 +860,7 @@ const MyOrders = () => {
                         <div className="flex items-center gap-2">
                           {getStatusIcon(order.status)}
                           <span
-                            className={`px-2.5 py-0.5 rounded-full text-[10px] font-medium ${getStatusColor(order.status)}`}
+                            className={`px-2.5 py-0.5 rounded-none text-[10px] font-medium ${getStatusColor(order.status)}`}
                           >
                             {getStatusText(order.status)}
                           </span>
@@ -932,7 +932,7 @@ const MyOrders = () => {
             <button
               onClick={() => handlePageChange(pagination.page - 1)}
               disabled={pagination.page === 1}
-              className={`p-2 rounded-lg border ${
+              className={`p-2 rounded-none border ${
                 pagination.page === 1
                   ? "bg-white text-gray-300 border-gray-100 cursor-not-allowed"
                   : "bg-white text-gray-500 border-gray-200 hover:border-[#C19A6B]/40 hover:text-[#C19A6B]"
@@ -950,7 +950,7 @@ const MyOrders = () => {
                   <button
                     key={pageNum}
                     onClick={() => handlePageChange(pageNum)}
-                    className={`min-w-[36px] h-9 rounded-lg text-xs font-medium transition-colors duration-200 flex items-center justify-center ${
+                    className={`min-w-[36px] h-9 rounded-none text-xs font-medium transition-colors duration-200 flex items-center justify-center ${
                       pagination.page === pageNum
                         ? "bg-[#C19A6B] text-white"
                         : "bg-white text-gray-500 border border-gray-200 hover:border-[#C19A6B]/40 hover:text-[#C19A6B]"
@@ -965,7 +965,7 @@ const MyOrders = () => {
             <button
               onClick={() => handlePageChange(pagination.page + 1)}
               disabled={pagination.page === pagination.totalPages}
-              className={`p-2 rounded-lg border ${
+              className={`p-2 rounded-none border ${
                 pagination.page === pagination.totalPages
                   ? "bg-white text-gray-300 border-gray-100 cursor-not-allowed"
                   : "bg-white text-gray-500 border-gray-200 hover:border-[#C19A6B]/40 hover:text-[#C19A6B]"
@@ -978,14 +978,14 @@ const MyOrders = () => {
 
         {/* Mobile Help Section */}
         <div className="md:hidden mt-8">
-          <div className="border border-[#C19A6B]/20 rounded-lg p-5 text-center">
+          <div className="border border-[#C19A6B]/20 rounded-none p-5 text-center">
             <h3 className="font-medium text-gray-900 text-sm mb-1">Need Help?</h3>
             <p className="text-xs text-gray-400 mb-4">
               Having issues with your order? We're here to help!
             </p>
             <button
               onClick={handleCallSupport}
-              className="flex items-center justify-center gap-2 w-full bg-[#C19A6B] text-white py-2.5 rounded-lg text-sm font-medium hover:bg-[#A9854F] transition-colors"
+              className="flex items-center justify-center gap-2 w-full bg-[#C19A6B] text-white py-2.5 rounded-none text-sm font-medium hover:bg-[#A9854F] transition-colors"
             >
               <FaPhone className="text-xs" />
               Contact Support

@@ -201,7 +201,7 @@ const BestSeller = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-8">
+      <div className="flex flex-col lg:flex-row items-start justify-between gap-6 lg:gap-8">
         {/* Seasonal Sale — only if admin configured a banner */}
         {saleData && (
           <div className="w-full lg:w-[28%] flex">
@@ -210,7 +210,7 @@ const BestSeller = () => {
               onClick={() => saleData.redirectUrl && navigate(saleData.redirectUrl)}
             >
               <img
-                className="w-full h-full min-h-[520px] object-cover"
+                className="w-full h-[440px] lg:h-[560px] object-cover"
                 src={saleData.image}
                 alt={saleData.title}
                 data-aos="fade-right"

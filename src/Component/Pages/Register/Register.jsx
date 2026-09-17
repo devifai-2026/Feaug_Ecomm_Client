@@ -14,6 +14,10 @@ import userApi from "../../../apis/user/userApi";
 
 const Register = () => {
   const [step, setStep] = useState(1);
+  // Resend is throttled client-side so a frustrated user cannot hammer the
+  // OTP endpoint; the timer restarts whenever a code is sent.
+  const [resendCooldown, setResendCooldown] = useState(0);
+  const [isResending, setIsResending] = useState(false);
   const [formData, setFormData] = useState({
     firstName: "",
     lastName: "",
@@ -270,6 +274,34 @@ const Register = () => {
       toast.error(error.message || "Failed to send OTP. Please try again.");
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return undefined;
+    const timer = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [resendCooldown]);
+
+  const handleResendOtp = async () => {
+    if (resendCooldown > 0 || isResending) return;
+
+    setIsResending(true);
+    try {
+      const response = await userApi.sendRegisterOtp(formData.email);
+      if (response.success || response.message?.includes("OTP sent")) {
+        toast.success("A new OTP has been sent to your email.");
+        setResendCooldown(60);
+        setFormData((prev) => ({ ...prev, otp: "" }));
+        setErrors((prev) => ({ ...prev, otp: "" }));
+        setTouched((prev) => ({ ...prev, otp: false }));
+      } else {
+        toast.error(response.message || "Could not resend the OTP.");
+      }
+    } catch (error) {
+      toast.error(error.message || "Could not resend the OTP. Please try again.");
+    } finally {
+      setIsResending(false);
     }
   };
 
@@ -825,6 +857,22 @@ const Register = () => {
                 >
                   Back
                 </button>
+
+                <p className="text-center text-sm text-gray-600 pt-1">
+                  Didn't receive the code?{" "}
+                  <button
+                    type="button"
+                    onClick={handleResendOtp}
+                    disabled={resendCooldown > 0 || isResending}
+                    className="font-medium text-[#C19A6B] hover:text-amber-700 transition-colors disabled:text-gray-400 disabled:cursor-not-allowed"
+                  >
+                    {isResending
+                      ? "Sending..."
+                      : resendCooldown > 0
+                      ? `Resend in ${resendCooldown}s`
+                      : "Resend OTP"}
+                  </button>
+                </p>
               </div>
             </form>
           )}

@@ -4,6 +4,8 @@ import {
   FaChevronLeft,
   FaChevronRight,
   FaFilter,
+  FaTh,
+  FaBars,
 } from "react-icons/fa";
 import bannerApi from "../../apis/bannerApi";
 import placeholder from "../../assets/placeholder.svg";
@@ -38,6 +40,7 @@ const Category = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [isDrawerOpen, setIsDrawerOpen] = useState(false);
     const [activeCategory, setActiveCategory] = useState(0);
+    const [viewMode, setViewMode] = useState("grid");
     const [hoveredCategory, setHoveredCategory] = useState(null);
     const [layout, setLayout] = useState("grid");
     const [sortBy, setSortBy] = useState("Popularity");
@@ -268,7 +271,7 @@ const Category = () => {
         <div className="space-y-10 pr-4">
             {/* Categories */}
             <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-6">Collections</h3>
+                <h3 className="font-poppins text-[11px] font-medium uppercase tracking-[0.2em] text-gray-400 mb-6">Collections</h3>
                 <ul className="space-y-3">
                     {categories.map((cat, i) => (
                         <li key={i} className="relative">
@@ -277,7 +280,7 @@ const Category = () => {
                                     if (cat === "All Jewelry") navigate("/categories", { replace: true });
                                     else navigate(`/categories?category=${encodeURIComponent(cat)}`, { replace: true });
                                 }}
-                                className={`text-[14px] font-bold uppercase tracking-widest transition-all duration-500 ease-out flex items-center ${
+                                className={`font-poppins text-[13px] font-normal uppercase tracking-widest transition-all duration-500 ease-out flex items-center ${
                                     i === activeCategory 
                                         ? 'text-[#C19A6B] translate-x-3' 
                                         : 'text-gray-400 hover:text-black hover:translate-x-1'
@@ -295,9 +298,9 @@ const Category = () => {
 
             {/* Price Slider - Dual Range Fix */}
             <div>
-                <h3 className="text-[14px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-6">Price Range</h3>
+                <h3 className="font-poppins text-[14px] font-medium uppercase tracking-[0.2em] text-gray-400 mb-6">Price Range</h3>
                 <div className="space-y-6">
-                    <div className="flex justify-between text-[14px] font-bold text-gray-900 border-b border-gray-100 pb-1">
+                    <div className="font-poppins flex justify-between text-[13px] font-medium text-gray-900 border-b border-gray-100 pb-1">
                         <span>₹{priceRange[0].toLocaleString()}</span>
                         <span>₹{priceRange[1].toLocaleString()}</span>
                     </div>
@@ -341,7 +344,7 @@ const Category = () => {
 
             {/* Materials */}
             <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-6">Material</h3>
+                <h3 className="font-poppins text-[11px] font-medium uppercase tracking-[0.2em] text-gray-400 mb-6">Material</h3>
                 <div className="space-y-3">
                     {materials.map((m, i) => (
                         <label key={i} className="flex items-center group cursor-pointer">
@@ -354,7 +357,7 @@ const Category = () => {
                             <div className={`w-4 h-4 border flex items-center justify-center mr-3 transition-all ${selectedMaterials[m.name] ? 'bg-black border-black' : 'border-gray-200 group-hover:border-black'}`}>
                                 {selectedMaterials[m.name] && <div className="w-1.5 h-1.5 bg-white rounded-full"></div>}
                             </div>
-                            <span className={`text-xs font-medium uppercase tracking-widest ${selectedMaterials[m.name] ? 'text-black' : 'text-gray-500'}`}>{m.name}</span>
+                            <span className={`font-poppins text-xs font-normal uppercase tracking-widest ${selectedMaterials[m.name] ? 'text-black' : 'text-gray-500'}`}>{m.name}</span>
                             <span className="ml-auto text-[10px] text-gray-300">({m.count})</span>
                         </label>
                     ))}
@@ -363,7 +366,7 @@ const Category = () => {
 
              {/* Brands */}
              <div>
-                <h3 className="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400 mb-6">Brands</h3>
+                <h3 className="font-poppins text-[11px] font-medium uppercase tracking-[0.2em] text-gray-400 mb-6">Brands</h3>
                 <div className="space-y-3">
                     {brandsList.map((b, i) => (
                         <label key={i} className="flex items-center group cursor-pointer">
@@ -376,7 +379,7 @@ const Category = () => {
                             <div className={`w-4 h-4 border flex items-center justify-center mr-3 transition-all ${selectedBrands[b.name] ? 'bg-black border-black' : 'border-gray-200 group-hover:border-black'}`}>
                                 {selectedBrands[b.name] && <div className="w-1.5 h-1.5 bg-white rounded-full"></div>}
                             </div>
-                            <span className={`text-xs font-medium uppercase tracking-widest ${selectedBrands[b.name] ? 'text-black' : 'text-gray-500'}`}>{b.name}</span>
+                            <span className={`font-poppins text-xs font-normal uppercase tracking-widest ${selectedBrands[b.name] ? 'text-black' : 'text-gray-500'}`}>{b.name}</span>
                             <span className="ml-auto text-[10px] text-gray-300">({b.count})</span>
                         </label>
                     ))}
@@ -389,7 +392,7 @@ const Category = () => {
                     setSelectedBrands({});
                     setPriceRange([0, 100000]);
                 }}
-                className="text-[10px] font-bold uppercase tracking-widest text-red-500 pt-6 border-t border-gray-50 flex items-center gap-2"
+                className="font-poppins text-[10px] font-normal uppercase tracking-widest text-red-500 pt-6 border-t border-gray-50 flex items-center gap-2"
             >
                 Clear All Selections
             </button>
@@ -420,48 +423,76 @@ const Category = () => {
                 .scrollbar-hide::-webkit-scrollbar { display: none; }
             `}</style>
 
-            <div className="max-w-[90%] mx-auto py-12">
-                {/* Header Section */}
-                <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
-                    <div>
-                        <nav className="text-[10px] uppercase font-bold tracking-[0.3em] text-[#C19A6B] mb-6 flex items-center gap-4">
-                            <span className="text-gray-900">Collections</span>
-                        </nav>
-                        <h1 className="text-4xl md:text-7xl font-light tracking-tighter text-gray-900">
-                            Curated <span className="italic text-[#C19A6B]">Selection</span>
-                        </h1>
-                        <p className="text-[10px] font-bold uppercase tracking-[0.4em] text-gray-400 mt-6">
-                            Showing {filteredProducts.length} unique masterpieces
-                        </p>
-                    </div>
+            {/* Full-bleed breadcrumb strip */}
+            <div className="w-full bg-[#faf9f7]">
+                <div className="max-w-[90%] mx-auto py-5">
+                    <nav className="font-poppins flex items-center gap-3 text-sm">
+                        <Link to="/" className="text-gray-500 hover:text-[#C19A6B] transition-colors">
+                            Home
+                        </Link>
+                        <span className="text-[#C19A6B]">|</span>
+                        <span className="font-semibold text-gray-900">
+                            {activeCategoryFilter || "Products"}
+                        </span>
+                    </nav>
+                </div>
+            </div>
 
-                    {/* Desktop Pill Bar */}
-                    <div className="hidden md:flex items-center gap-6 p-1 bg-gray-50 rounded-full border border-gray-100 flex-nowrap">
-                        {["Popularity", "Price: Low to High", "Price: High to Low", "Newest"].map((sort) => (
+            <div className="max-w-[90%] mx-auto py-12">
+                {/* Header: title, result count, sort + view toggle */}
+                <h1 className="font-passenger text-4xl md:text-5xl font-normal text-gray-900 mb-8">
+                    Our Products
+                </h1>
+
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pb-5 border-b border-gray-200 mb-12">
+                    <p className="font-poppins text-sm text-gray-500">
+                        Showing {filteredProducts.length === 0 ? 0 : (currentPage - 1) * productsPerPage + 1}
+                        {" - "}
+                        {Math.min(currentPage * productsPerPage, filteredProducts.length)} of{" "}
+                        {filteredProducts.length} results.
+                    </p>
+
+                    <div className="flex items-center gap-5">
+                        {/* Sort */}
+                        <div className="flex items-center gap-2">
+                            <span className="font-poppins text-sm text-gray-500 whitespace-nowrap">
+                                Sort by
+                            </span>
+                            <select
+                                value={sortBy}
+                                onChange={(e) => setSortBy(e.target.value)}
+                                className="font-poppins text-sm font-semibold text-gray-900 bg-transparent border-none focus:outline-none cursor-pointer pr-6"
+                            >
+                                <option value="Popularity">Popularity</option>
+                                <option value="Price: Low to High">Price: Low to High</option>
+                                <option value="Price: High to Low">Price: High to Low</option>
+                                <option value="Newest">Newest</option>
+                            </select>
+                        </div>
+
+                        <span className="h-5 w-px bg-gray-200" />
+
+                        {/* Grid / list view toggle */}
+                        <div className="flex items-center gap-3">
                             <button
-                                key={sort}
-                                onClick={() => setSortBy(sort)}
-                                className={`px-6 py-2.5 text-[9px] font-bold uppercase tracking-widest rounded-full transition-all whitespace-nowrap ${
-                                    sortBy === sort ? 'bg-white text-black shadow-sm' : 'text-gray-400 hover:text-gray-600'
+                                onClick={() => setViewMode("grid")}
+                                aria-label="Grid view"
+                                className={`p-1 transition-colors ${
+                                    viewMode === "grid" ? "text-[#C19A6B]" : "text-gray-400 hover:text-gray-600"
                                 }`}
                             >
-                                {sort}
+                                <FaTh className="text-base" />
                             </button>
-                        ))}
-                    </div>
-
-                    {/* Mobile Dropdown */}
-                    <div className="md:hidden w-full max-w-[200px]">
-                        <select
-                            value={sortBy}
-                            onChange={(e) => setSortBy(e.target.value)}
-                            className="w-full bg-gray-50 border border-gray-100 p-3 text-[10px] font-bold uppercase tracking-widest text-gray-900 focus:outline-none rounded-2xl"
-                        >
-                            <option value="Popularity">By Popularity</option>
-                            <option value="Price: Low to High">Price: Low to High</option>
-                            <option value="Price: High to Low">Price: High to Low</option>
-                            <option value="Newest">Newest Arrivals</option>
-                        </select>
+                            <button
+                                onClick={() => setViewMode("list")}
+                                aria-label="List view"
+                                className={`p-1 transition-colors ${
+                                    viewMode === "list" ? "text-[#C19A6B]" : "text-gray-400 hover:text-gray-600"
+                                }`}
+                            >
+                                <FaBars className="text-base" />
+                            </button>
+                        </div>
                     </div>
                 </div>
 
@@ -476,7 +507,7 @@ const Category = () => {
                     {/* Products Grid */}
                     <div className="flex-1">
                         {loading ? (
-                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
+                            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10">
                                 {[1,2,3,4,5,6].map(i => (
                                     <div key={i} className="animate-pulse space-y-4">
                                         <div className="aspect-[3/4] bg-gray-100 rounded-3xl" />
@@ -486,7 +517,7 @@ const Category = () => {
                                 ))}
                             </div>
                         ) : currentProducts.length === 0 ? (
-                            <div className="flex flex-col items-center justify-center py-40 border border-dashed border-gray-100 rounded-[3rem] bg-gray-50/30">
+                            <div className="flex flex-col items-center justify-center py-40 border border-dashed border-gray-200 bg-gray-50/30">
                                 <p className="text-sm font-bold uppercase tracking-[0.3em] text-[#C19A6B] mb-4 text-center px-6">
                                     No Masterpieces Available
                                 </p>
@@ -500,24 +531,78 @@ const Category = () => {
                                         setPriceRange([0, 100000]);
                                         navigate("/categories", { replace: true });
                                     }}
-                                    className="mt-12 px-10 py-4 bg-black text-white text-[10px] font-bold uppercase tracking-[0.4em] rounded-full hover:bg-[#C19A6B] transition-all"
+                                    className="font-poppins mt-12 px-10 py-4 bg-black text-white text-[10px] font-bold uppercase tracking-[0.4em] hover:bg-[#C19A6B] transition-all"
                                 >
                                     Explore All Collections
                                 </button>
                             </div>
                         ) : (
-                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
+                            <div className={viewMode === "list"
+                                ? "flex flex-col gap-6"
+                                : "grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-10"}>
                                 {currentProducts.map((product) => (
+                                    viewMode === "list" ? (
+                                        /* List row: image left, details centre, actions right */
+                                        <div
+                                            key={product._id}
+                                            className="group cursor-pointer border border-transparent hover:border-[#C19A6B] transition-colors duration-300 p-5 flex gap-6 items-start"
+                                            onClick={() => navigate(`/product/${product._id}`)}
+                                        >
+                                            <div className="relative w-40 md:w-52 aspect-square bg-[#f7f7f7] overflow-hidden flex-shrink-0">
+                                                <img
+                                                    src={product.images?.[0]?.url || placeholder}
+                                                    alt={product.name}
+                                                    className="w-full h-full object-contain p-4 transition-transform duration-700 group-hover:scale-105"
+                                                />
+                                            </div>
+
+                                            <div className="flex-1 min-w-0 py-2">
+                                                {product.category?.name && (
+                                                    <p className="font-poppins text-[11px] uppercase tracking-[0.25em] text-[#C19A6B] mb-3">
+                                                        {product.category.name}
+                                                    </p>
+                                                )}
+                                                <h3 className="font-poppins text-lg font-semibold text-gray-900 group-hover:text-[#C19A6B] transition-colors duration-300 mb-2">
+                                                    {product.name}
+                                                </h3>
+                                                <p className="font-poppins text-base text-gray-700 mb-4">
+                                                    ₹{product.sellingPrice.toLocaleString()}
+                                                </p>
+                                                {(product.shortDescription || product.description) && (
+                                                    <p className="font-poppins text-sm text-gray-500 leading-relaxed line-clamp-3">
+                                                        {product.shortDescription || product.description}
+                                                    </p>
+                                                )}
+                                            </div>
+
+                                            <div className="flex flex-col gap-5 pt-2 flex-shrink-0">
+                                                <button
+                                                    onClick={(e) => handleWishlistToggle(product, e)}
+                                                    aria-label="Toggle wishlist"
+                                                    className={`transition-colors ${isInWishlist(product._id) ? 'text-red-500' : 'text-gray-400 hover:text-[#C19A6B]'}`}
+                                                >
+                                                    {isInWishlist(product._id) ? <BsHeartFill className="text-xl" /> : <BsHeart className="text-xl" />}
+                                                </button>
+                                                <button
+                                                    onClick={(e) => handleAddToCart(product, e)}
+                                                    aria-label="Add to cart"
+                                                    className={`transition-colors ${isCartActive(product._id) ? 'text-[#C19A6B]' : 'text-gray-400 hover:text-[#C19A6B]'}`}
+                                                >
+                                                    {isCartActive(product._id) ? <BsBagCheckFill className="text-xl" /> : <BsBagPlus className="text-xl" />}
+                                                </button>
+                                            </div>
+                                        </div>
+                                    ) : (
                                     <div 
                                         key={product._id} 
-                                        className="group cursor-pointer"
+                                        className="group cursor-pointer border border-transparent hover:border-[#C19A6B] transition-colors duration-300 p-3"
                                         onClick={() => navigate(`/product/${product._id}`)}
                                     >
-                                        <div className="relative aspect-[4/5] bg-gray-50 overflow-hidden rounded-[2rem] border border-gray-100 mb-6 transition-all duration-700 group-hover:border-[#C19A6B]/30 group-hover:shadow-2xl group-hover:shadow-[#C19A6B]/5">
+                                        <div className="relative aspect-square bg-[#f7f7f7] overflow-hidden mb-5 transition-all duration-500">
                                             <img 
                                                 src={product.images?.[0]?.url || placeholder} 
                                                 alt={product.name} 
-                                                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
+                                                className="w-full h-full object-contain p-6 transition-transform duration-700 group-hover:scale-105"
                                             />
                                             {/* Action Bar (Top Right) */}
                                             <div className="absolute top-3 right-3 md:top-6 md:right-6 flex flex-col gap-2 md:gap-3 z-30 transition-all duration-500 lg:translate-x-12 lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 opacity-100 translate-x-0">
@@ -535,14 +620,16 @@ const Category = () => {
                                                 </button>
                                             </div>
                                         </div>
-                                        <div>
-                                            <div className="flex justify-between items-start mb-2">
-                                                <h3 className="text-sm font-bold text-gray-900 uppercase tracking-widest">{product.name}</h3>
-                                                <span className="text-xs font-bold text-[#C19A6B]">₹{product.sellingPrice.toLocaleString()}</span>
-                                            </div>
-                                            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-300">{product.material} • {product.brand}</p>
+                                        <div className="text-center">
+                                            <h3 className="font-poppins text-sm font-semibold text-gray-900 group-hover:text-[#C19A6B] transition-colors duration-300 mb-1.5">
+                                                {product.name}
+                                            </h3>
+                                            <span className="font-poppins text-sm font-normal text-gray-600">
+                                                ₹{product.sellingPrice.toLocaleString()}
+                                            </span>
                                         </div>
                                     </div>
+                                    )
                                 ))}
                             </div>
                         )}
@@ -590,7 +677,7 @@ const Category = () => {
                  <div className={`absolute right-0 top-0 h-full w-full max-w-sm bg-white shadow-2xl transition-transform duration-700 ${isDrawerOpen ? 'translate-x-0' : 'translate-x-full'}`}>
                     <div className="p-8 h-full flex flex-col">
                         <div className="flex items-center justify-between mb-12">
-                            <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-gray-900 underline underline-offset-8">Refine Selection</h2>
+                            <h2 className="font-poppins text-xs font-bold uppercase tracking-[0.3em] text-gray-900 underline underline-offset-8">Refine Selection</h2>
                             <button onClick={() => setIsDrawerOpen(false)} className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-50 text-gray-900"><IoMdClose /></button>
                         </div>
                         <div className="flex-1 overflow-y-auto scrollbar-hide pb-12">

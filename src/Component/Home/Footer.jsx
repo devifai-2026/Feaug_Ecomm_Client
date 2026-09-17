@@ -44,7 +44,7 @@ const Footer = () => {
             {/* Main Footer Content */}
             <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 p-8 sm:p-10 lg:p-12 ${
                 isProductDetailsPage 
-                    ? 'bg-gray-900 border-gray-800' 
+                    ? 'bg-[#222222] border-[#2e2e2e]' 
                     : 'bg-stone-100 border-gray-200'
             }  shadow-sm`}>
                 
@@ -65,8 +65,8 @@ const Footer = () => {
                         <div className='text-sm flex items-start gap-2 justify-center sm:justify-start group cursor-pointer'>
                             <IoLocationOutline className={`${
                                 isProductDetailsPage 
-                                    ? 'text-orange-300' 
-                                    : 'text-orange-900'
+                                    ? 'text-[#e8dcc7]' 
+                                    : 'text-[#e8dcc7]'
                             } h-4 w-4 sm:h-5 sm:w-5 mt-0.5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110`} />
                             <span className="break-words transition-transform duration-300 group-hover:scale-105">
                                 123 Main Street Chicago, IL <br />60601 United States
@@ -75,8 +75,8 @@ const Footer = () => {
                         <div className="text-sm flex items-center gap-2 justify-center sm:justify-start group cursor-pointer">
                             <FiPhoneCall className={`${
                                 isProductDetailsPage 
-                                    ? 'text-orange-300' 
-                                    : 'text-orange-900'
+                                    ? 'text-[#e8dcc7]' 
+                                    : 'text-[#e8dcc7]'
                             } h-4 w-4 flex-shrink-0 transition-transform duration-300 group-hover:scale-110`}/>
                             <span className="transition-transform duration-300 group-hover:scale-105">
                                 +1 (234) 567 890
@@ -85,8 +85,8 @@ const Footer = () => {
                         <div className='text-sm flex items-center gap-2 justify-center sm:justify-start group cursor-pointer'>
                             <MdOutlineMailOutline className={`${
                                 isProductDetailsPage 
-                                    ? 'text-orange-300' 
-                                    : 'text-orange-900'
+                                    ? 'text-[#e8dcc7]' 
+                                    : 'text-[#e8dcc7]'
                             } h-4 w-4 sm:h-5 sm:w-5 flex-shrink-0 transition-transform duration-300 group-hover:scale-110`}/>
                             <span className="transition-transform duration-300 group-hover:scale-105">
                                 support@axels.com

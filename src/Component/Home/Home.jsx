@@ -38,13 +38,6 @@ const Home = () => {
             <FAQ></FAQ>
             <QuestionsUpdate></QuestionsUpdate>
 
-            {/* Bottom Banner - Before footer */}
-            <Banner
-                page="home"
-                position="bottom"
-                className="h-40 md:h-52"
-            />
-
             <TopFooter></TopFooter>
         </div>
     );

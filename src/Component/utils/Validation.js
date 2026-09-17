@@ -37,7 +37,7 @@ export const INDIAN_STATES = [
 ];
 
 // Field labels for better error messages
-const FIELD_LABELS = {
+export const FIELD_LABELS = {
   firstName: "First name",
   lastName: "Last name",
   email: "Email",

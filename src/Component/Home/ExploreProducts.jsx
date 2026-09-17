@@ -373,12 +373,13 @@ const ExploreProducts = () => {
             {/* Vertical label — real rotated text, reading bottom-to-top,
                 so letter-spacing and the serif face render properly. */}
             {hoveredIndex !== index && (
-              <div className='absolute inset-0 flex items-center justify-center pointer-events-none'>
+              <div className='absolute inset-0 flex items-end justify-center pb-10 pointer-events-none'>
                 <span
-                  className='font-passenger text-white uppercase tracking-[0.3em] text-base lg:text-lg whitespace-nowrap drop-shadow-lg'
+                  className='font-passenger text-white uppercase font-medium tracking-[0.45em] text-2xl lg:text-3xl whitespace-nowrap'
                   style={{
                     writingMode: 'vertical-rl',
                     transform: 'rotate(180deg)',
+                    textShadow: '0 2px 12px rgba(0,0,0,0.45)',
                   }}
                 >
                   {product.label}

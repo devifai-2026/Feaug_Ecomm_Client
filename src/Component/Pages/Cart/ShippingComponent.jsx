@@ -6,7 +6,7 @@ import {
   BsPencil,
   BsStarFill,
 } from "react-icons/bs";
-import { INDIAN_STATES, validateShippingField } from "../../utils/Validation";
+import { INDIAN_STATES, validateShippingField, FIELD_LABELS } from "../../utils/Validation";
 import userApi from "../../../apis/user/userApi";
 import toast from "react-hot-toast";
 
@@ -133,15 +133,18 @@ const ShippingComponent = ({
     setIsEditing(false);
   };
 
-  const isFormValid = () => {
-    const requiredFields = ["firstName", "lastName", "email", "phone", "address", "city", "state", "zipCode"];
-    return requiredFields.every(field => {
+  const REQUIRED_FIELDS = ["firstName", "lastName", "email", "phone", "address", "city", "state", "zipCode"];
+
+  // Returns the fields still blocking a save, so the UI can name them instead
+  // of just greying the button out with no explanation.
+  const getBlockingFields = () =>
+    REQUIRED_FIELDS.filter((field) => {
       const value = data[field];
-      if (!value || value.trim() === "") return false;
-      const error = validateShippingField(field, value, data);
-      return !error;
+      if (!value || value.toString().trim() === "") return true;
+      return Boolean(validateShippingField(field, value, data));
     });
-  };
+
+  const isFormValid = () => getBlockingFields().length === 0;
 
   return (
     <div className="animate-in fade-in slide-in-from-bottom-6">
@@ -241,7 +244,16 @@ const ShippingComponent = ({
             <InputField label="Pincode" name="zipCode" value={data.zipCode} onChange={handleChange} onBlur={handleBlur} placeholder="6 Digits" maxLength="6" error={errors.zipCode} />
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-end gap-6 pt-12 border-t border-gray-200/50">
+          {getBlockingFields().length > 0 && (
+            <p className="text-xs text-amber-600 pt-8 text-right">
+              Complete these to continue:{" "}
+              {getBlockingFields()
+                .map((f) => FIELD_LABELS[f] || f)
+                .join(", ")}
+            </p>
+          )}
+
+          <div className="flex flex-col sm:flex-row items-center justify-end gap-6 pt-6 border-t border-gray-200/50">
             <button onClick={handleCancel} className="w-full sm:w-auto px-10 py-4 text-[10px] font-bold uppercase tracking-widest text-gray-400 border border-gray-100 hover:border-gray-900 hover:text-gray-900 transition-all">Cancel Entry</button>
             <button onClick={handleSaveAddress} disabled={loading || !isFormValid()} className="w-full sm:w-auto px-12 py-4 bg-gray-900 text-white text-[10px] font-bold uppercase tracking-widest hover:bg-[#C19A6B] transition-all shadow-xl flex items-center justify-center gap-3 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-gray-900">
                {loading && <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>}

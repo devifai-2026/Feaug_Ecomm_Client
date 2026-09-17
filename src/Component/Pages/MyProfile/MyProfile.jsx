@@ -77,6 +77,10 @@ const MyProfile = () => {
   const ADDRESSES_PER_PAGE = 4;
 
   // Helper to get initials
+  // Tracks a profile image that 404s or is an empty string, so the initials
+  // show instead of a broken-image icon.
+  const [imageFailed, setImageFailed] = useState(false);
+
   const getInitials = (firstName, lastName) => {
     return `${firstName?.[0] || ""}${lastName?.[0] || ""}`.toUpperCase() || "U";
   };
@@ -586,8 +590,13 @@ const MyProfile = () => {
           <div className="flex flex-col sm:flex-row items-center gap-5">
             <div className="relative">
               <div className="w-20 h-20 rounded-full border-2 border-[#C19A6B] flex items-center justify-center bg-[#C19A6B]/5 overflow-hidden">
-                {userData.profileImage ? (
-                  <img src={userData.profileImage} alt="Profile" className="w-full h-full object-cover" />
+                {userData.profileImage && !imageFailed ? (
+                  <img
+                    src={userData.profileImage}
+                    alt=""
+                    className="w-full h-full object-cover"
+                    onError={() => setImageFailed(true)}
+                  />
                 ) : (
                   <span className="text-xl font-medium text-[#C19A6B]">
                     {getInitials(userData.firstName, userData.lastName)}
