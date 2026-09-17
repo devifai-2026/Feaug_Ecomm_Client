@@ -38,29 +38,35 @@ const BottomBanner = () => {
 
     if (categories.length === 0) return null;
 
-    // The responsive grid-cols-* classes below are the single source of truth.
-    // An inline gridTemplateColumns used to override them with a fixed 180px
-    // minimum, which overflowed narrow viewports.
+    // One slim row on desktop (7 categories => 7 columns), wrapping down on
+    // smaller screens. Cards are portrait and the image is `object-contain`
+    // so jewelry is never cropped — the product has to stay fully visible.
     return (
-        <div className="max-w-[90%] mx-auto mt-16 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="max-w-[92%] mx-auto mt-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3 lg:gap-4">
             {categories.map((category, index) => (
                 <div
                     key={index}
-                    className="relative group cursor-pointer overflow-hidden"
+                    className="group cursor-pointer flex flex-col border border-gray-200 hover:border-[#C19A6B] transition-colors duration-300"
                     data-aos={category.animation}
                     data-aos-delay={`${(index + 1) * 100}`}
                     onClick={() => handleCardClick(category.title)}
                 >
-                    <img
-                        className='w-full h-64 object-cover transition-all duration-300 group-hover:scale-105'
-                        src={category.image}
-                        alt={category.title}
-                        onError={(e) => {
-                            e.target.src = placeholder;
-                        }}
-                    />
-                    <div className="absolute bottom-0 left-0 right-0 bg-opacity-80 p-3 lg:transform lg:translate-y-full lg:group-hover:translate-y-0 transition-all duration-300">
-                        <h3 className="text-black text-center text-lg uppercase tracking-widest">
+                    {/* Fixed portrait ratio keeps every card the same slim shape
+                        regardless of the source image's dimensions. */}
+                    <div className="aspect-[3/4] w-full overflow-hidden bg-[#faf9f7] flex items-center justify-center">
+                        <img
+                            className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
+                            src={category.image}
+                            alt={category.title}
+                            onError={(e) => {
+                                e.target.src = placeholder;
+                            }}
+                        />
+                    </div>
+                    {/* Label sits below the image on its own background — never
+                        over the photo, so it stays readable and nothing is hidden. */}
+                    <div className="bg-white py-3 px-2 border-t border-gray-100">
+                        <h3 className="font-poppins text-black text-center text-[11px] lg:text-xs uppercase tracking-[0.18em] font-normal">
                             {category.title}
                         </h3>
                     </div>

@@ -372,10 +372,22 @@ const Navbar = () => {
                 placeholder,
               path: "/categories",
             }));
+          // "All Jewellery" has no category record of its own, so it has no
+          // image in the DB. Represent it as a mosaic of the real category
+          // images — a mix of photos reads as "everything" far better than
+          // one borrowed shot, and beats the "image coming soon" placeholder.
+          const realImages = fetchedCategories
+            .map((c) => c.image)
+            .filter((img) => img && img !== placeholder);
+
+          const mosaic = (menuImages.length >= 4 ? menuImages : realImages).slice(0, 4);
+
           setCategories([
             {
               name: "All Jewellery",
-              image: menuImages[0] || placeholder,
+              image: mosaic[0] || menuImages[0] || placeholder,
+              // Rendered as a 2x2 grid when four images are available.
+              mosaic: mosaic.length === 4 ? mosaic : null,
               path: "/categories",
             },
             ...fetchedCategories,
@@ -755,7 +767,7 @@ const Navbar = () => {
           {/* Left Section - Logo */}
           <div className="lg:hidden">
             <Link to="/">
-              <h2 className={`uppercase text-2xl font-bold  ${getTextColor()}`}>
+              <h2 className={`uppercase text-2xl font-normal font-passenger tracking-[0.2em] ${getTextColor()}`}>
                 Feauag
               </h2>
             </Link>
@@ -791,81 +803,63 @@ const Navbar = () => {
 
               {/* Categories Dropdown */}
               <div
-                className="fixed left-1/2 top-14 bg-white z-50 overflow-hidden rounded-b-lg"
+                className="fixed left-0 right-0 top-14 bg-white z-50 rounded-none"
                 style={{
                   opacity: isCategoriesOpen ? 1 : 0,
                   transform: isCategoriesOpen
-                    ? "translateX(-50%) translateY(0)"
-                    : "translateX(-50%) translateY(-6px)",
+                    ? "translateY(0)"
+                    : "translateY(-6px)",
                   visibility: isCategoriesOpen ? "visible" : "hidden",
                   pointerEvents: isCategoriesOpen ? "auto" : "none",
                   transition:
                     "opacity 250ms cubic-bezier(0.4,0,0.2,1), transform 250ms cubic-bezier(0.4,0,0.2,1), visibility 250ms",
                   boxShadow: "0 8px 30px -8px rgba(0,0,0,0.12)",
-                  border: "1px solid #f0ebe4",
-                  maxWidth: "680px",
-                  width: "max-content",
+                  borderBottom: "1px solid #f0ebe4",
+                  width: "100%",
                 }}
               >
                 {/* Top accent */}
                 <div className="h-[2px] bg-gradient-to-r from-[#C19A6B]/20 via-[#C19A6B] to-[#C19A6B]/20" />
 
-                <div className="p-5 relative">
-                  {/* Left scroll arrow */}
-                  <button
-                    onClick={() => {
-                      if (categoriesContainerRef.current)
-                        categoriesContainerRef.current.scrollBy({ left: -240, behavior: "smooth" });
-                    }}
-                    className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center bg-white/90 border border-gray-200 rounded-full shadow-sm hover:border-[#C19A6B] hover:shadow transition-all"
-                  >
-                    <MdKeyboardArrowLeft className="text-gray-500 text-lg" />
-                  </button>
-
-                  <div
-                    ref={categoriesContainerRef}
-                    className="flex gap-4 select-none mx-6"
-                    style={{
-                      overflowX: "auto",
-                      scrollbarWidth: "none",
-                      msOverflowStyle: "none",
-                      cursor: "grab",
-                      userSelect: "none",
-                      WebkitUserSelect: "none",
-                    }}
-                  >
+                <div className="py-10 px-5 relative">
+                  <div className="flex items-start justify-between max-w-[1600px] mx-auto px-8 lg:px-16">
                     {categories.map((category, index) => (
                       <button
                         key={index}
                         onClick={(e) => handleCategoriesItemClick(e, category)}
-                        className="flex flex-col items-center flex-shrink-0 group cursor-pointer"
-                        style={{ width: "110px" }}
+                        className="flex flex-col items-center flex-1 min-w-0 group cursor-pointer px-2"
                       >
-                        <div className="w-[100px] h-[100px] rounded-full overflow-hidden border-2 border-transparent group-hover:border-[#C19A6B] transition-all duration-300 bg-gray-50">
-                          <img
-                            src={category.image || placeholder}
-                            alt={category.name}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
-                            onError={(e) => { e.target.src = placeholder; }}
-                          />
+                        {/* Square, contained thumb on white — the whole image
+                            stays visible, nothing is cropped. */}
+                        <div className="w-full max-w-[150px] h-[200px] flex items-center justify-center overflow-hidden bg-white">
+                          {category.mosaic ? (
+                            // "All Jewellery": a 2x2 mix of category photos.
+                            <div className="w-full h-full grid grid-cols-2 gap-[2px] group-hover:scale-105 transition-transform duration-300">
+                              {category.mosaic.map((src, i) => (
+                                <img
+                                  key={i}
+                                  src={src}
+                                  alt=""
+                                  className="w-full h-full object-cover"
+                                  onError={(e) => { e.target.src = placeholder; }}
+                                />
+                              ))}
+                            </div>
+                          ) : (
+                            <img
+                              src={category.image || placeholder}
+                              alt={category.name}
+                              className="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                              onError={(e) => { e.target.src = placeholder; }}
+                            />
+                          )}
                         </div>
-                        <span className="mt-2 text-xs font-medium text-gray-600 group-hover:text-[#C19A6B] transition-colors duration-200 tracking-wide text-center whitespace-nowrap">
+                        <span className="mt-5 font-poppins text-[11px] font-bold uppercase tracking-[0.08em] text-gray-900 group-hover:text-[#C19A6B] transition-colors duration-200 text-center leading-tight whitespace-nowrap">
                           {category.name}
                         </span>
                       </button>
                     ))}
                   </div>
-
-                  {/* Right scroll arrow */}
-                  <button
-                    onClick={() => {
-                      if (categoriesContainerRef.current)
-                        categoriesContainerRef.current.scrollBy({ left: 240, behavior: "smooth" });
-                    }}
-                    className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-8 h-8 flex items-center justify-center bg-white/90 border border-gray-200 rounded-full shadow-sm hover:border-[#C19A6B] hover:shadow transition-all"
-                  >
-                    <MdKeyboardArrowRight className="text-gray-500 text-lg" />
-                  </button>
                 </div>
 
                 <style>{`
@@ -901,7 +895,7 @@ const Navbar = () => {
           <div className="hidden lg:flex absolute left-1/2 transform -translate-x-1/2">
             <Link to="/">
               <h2
-                className={`uppercase text-3xl font-bold font-poppins ${getTextColor()}`}
+                className={`uppercase text-3xl font-normal font-passenger tracking-[0.2em] ${getTextColor()}`}
               >
                 Feauag
               </h2>
@@ -1244,12 +1238,12 @@ const Navbar = () => {
                 }`}
               >
                 {slide.title && (
-                  <h1 className="text-2xl md:text-3xl lg:text-8xl mb-3 md:mb-6 drop-shadow-lg uppercase leading-tight font-semibold">
+                  <h1 className="font-passenger text-4xl md:text-6xl lg:text-8xl mb-4 md:mb-6 drop-shadow-lg uppercase leading-[0.95] tracking-[0.01em] font-normal">
                     {slide.title}
                   </h1>
                 )}
                 {slide.subtitle && (
-                  <h2 className="text-sm md:text-base lg:text-lg mb-4 md:mb-8 drop-shadow-md uppercase leading-tight font-medium">
+                  <h2 className="font-poppins normal-case text-sm md:text-base lg:text-lg mb-6 md:mb-10 drop-shadow-md leading-relaxed font-normal">
                     {slide.subtitle}
                   </h2>
                 )}
@@ -1260,7 +1254,7 @@ const Navbar = () => {
                 )}
                 <button
                   onClick={() => handleSlideClick(slide)}
-                  className="bg-transparent text-white font-semibold py-2 px-6 sm:py-3 sm:px-8 transition duration-300 transform hover:scale-110 text-sm sm:text-base border-t-2 border-b-2 border-r border-l hover:border-[#C19A6B]"
+                  className="bg-transparent text-white font-poppins font-medium tracking-[0.15em] py-2 px-6 sm:py-3 sm:px-8 transition duration-300 transform hover:scale-110 text-xs sm:text-sm border-t-2 border-b-2 border-r border-l hover:border-[#C19A6B]"
                 >
                   {slide.buttonText || "Shop Now"}
                 </button>

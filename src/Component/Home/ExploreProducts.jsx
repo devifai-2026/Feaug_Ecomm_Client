@@ -224,7 +224,7 @@ const ExploreProducts = () => {
 
       {/* Desktop Design */}
       <div
-        className='hidden sm:flex items-center justify-between gap-3 md:gap-4 lg:gap-6'
+        className='hidden sm:flex items-center justify-center gap-3 md:gap-4 lg:gap-5 w-full'
         data-aos="fade-up"
         data-aos-delay="200"
         data-aos-duration="1000"
@@ -238,8 +238,9 @@ const ExploreProducts = () => {
             className={`relative overflow-hidden transition-all duration-500 ease-out cursor-pointer flex-1 ${index % 2 === 1 ? 'mt-8 sm:mt-10 md:mt-14' : ''
               }`}
             style={{
-              flex: hoveredIndex === index ? '1.2' : '1',
-              height: '70vh',
+              flex: hoveredIndex === index ? '2.4' : '1',
+              height: '62vh',
+              maxHeight: '560px',
               transition: 'all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
               minWidth: '0',
             }}
@@ -248,11 +249,11 @@ const ExploreProducts = () => {
             data-aos-duration="800"
           >
             {/* Responsive height for different screens */}
-            <div className="hidden sm:block md:hidden">
+            <div className="hidden sm:block md:hidden h-full">
               <div
                 style={{
                   width: '100%',
-                  height: '60vh',
+                  height: '100%',
                 }}
                 data-aos="zoom-in"
                 data-aos-delay={index * 100 + 400}
@@ -270,11 +271,11 @@ const ExploreProducts = () => {
               </div>
             </div>
 
-            <div className="hidden md:block lg:hidden">
+            <div className="hidden md:block lg:hidden h-full">
               <div
                 style={{
                   width: '100%',
-                  height: '65vh',
+                  height: '100%',
                 }}
                 data-aos="zoom-in"
                 data-aos-delay={index * 100 + 400}
@@ -292,11 +293,11 @@ const ExploreProducts = () => {
               </div>
             </div>
 
-            <div className="hidden lg:block">
+            <div className="hidden lg:block h-full">
               <div
                 style={{
                   width: '100%',
-                  height: '70vh',
+                  height: '100%',
                 }}
                 data-aos="zoom-in"
                 data-aos-delay={index * 100 + 400}
@@ -313,19 +314,30 @@ const ExploreProducts = () => {
                 />
               </div>
             </div>
+
+            {/* Scrim — keeps the white label legible on light imagery */}
+            <div
+              className='absolute inset-0 transition-opacity duration-500'
+              style={{
+                background:
+                  hoveredIndex === index
+                    ? 'linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0.15) 60%, transparent)'
+                    : 'linear-gradient(to top, rgba(0,0,0,0.35), rgba(0,0,0,0.12) 60%, rgba(0,0,0,0.05))',
+              }}
+            />
 
             {/* Text overlay */}
-            <div className='absolute inset-0 flex flex-col items-center justify-center'>
+            <div className='absolute inset-0 flex flex-col items-start justify-end p-8'>
               {hoveredIndex === index && (
                 <div
-                  className='text-center'
+                  className='text-left'
                   style={{
                     transition: 'all 0.3s ease-out',
                     animation: 'fadeIn 0.3s ease-out',
                   }}
                 >
                   <h3
-                    className='text-white font-light tracking-wider text-lg sm:text-xl md:text-2xl mb-2 sm:mb-3'
+                    className='font-passenger text-white font-normal uppercase tracking-[0.3em] text-2xl md:text-3xl mb-2 sm:mb-3'
                     style={{
                       animation: 'slideDown 0.3s ease-out 0.1s both',
                     }}
@@ -334,7 +346,7 @@ const ExploreProducts = () => {
                   </h3>
                   {product.subtitle && (
                     <p
-                      className='text-white text-xs sm:text-sm font-light mb-4 sm:mb-6'
+                      className='font-poppins text-white/90 text-xs sm:text-sm mb-4 sm:mb-6'
                       style={{
                         animation: 'slideDown 0.3s ease-out 0.15s both',
                       }}
@@ -343,7 +355,7 @@ const ExploreProducts = () => {
                     </p>
                   )}
                   <button
-                    className='px-4 sm:px-6 py-2 border border-white text-white text-xs font-light tracking-wide hover:bg-white hover:text-black transition-all duration-300 ease-out'
+                    className='font-poppins px-8 py-3 border border-white text-white text-[11px] tracking-[0.2em] hover:bg-white hover:text-black transition-all duration-300 ease-out'
                     style={{
                       animation: 'zoomIn 0.3s ease-out 0.2s both',
                     }}
@@ -358,25 +370,19 @@ const ExploreProducts = () => {
               )}
             </div>
 
-            {/* Vertical text */}
+            {/* Vertical label — real rotated text, reading bottom-to-top,
+                so letter-spacing and the serif face render properly. */}
             {hoveredIndex !== index && (
-              <div
-                className='absolute bottom-20 left-1/2 transform -translate-x-1/2 text-white font-light tracking-wider'
-                style={{
-                  transition: 'all 0.3s ease-out',
-                }}
-              >
-                {product.label.split('').map((char, i) => (
-                  <div
-                    key={i}
-                    className='text-base sm:text-lg md:text-xl lg:text-2xl font-semibold leading-4 sm:leading-5 md:leading-5 lg:leading-6 text-center transition-all duration-200'
-                    style={{
-                      transition: 'all 0.2s ease-out',
-                    }}
-                  >
-                    {char}
-                  </div>
-                ))}
+              <div className='absolute inset-0 flex items-center justify-center pointer-events-none'>
+                <span
+                  className='font-passenger text-white uppercase tracking-[0.3em] text-base lg:text-lg whitespace-nowrap drop-shadow-lg'
+                  style={{
+                    writingMode: 'vertical-rl',
+                    transform: 'rotate(180deg)',
+                  }}
+                >
+                  {product.label}
+                </span>
               </div>
             )}
           </div>

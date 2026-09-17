@@ -58,7 +58,7 @@ const Category = () => {
     });
 
     const sizes = ["XS", "S", "M", "L", "XL", "2XL"];
-    const productsPerPage = 12;
+    const productsPerPage = 24;
 
     const [allProducts, setAllProducts] = useState([]);
     const [filteredProducts, setFilteredProducts] = useState([]);
@@ -476,7 +476,7 @@ const Category = () => {
                     {/* Products Grid */}
                     <div className="flex-1">
                         {loading ? (
-                            <div className="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-16">
+                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
                                 {[1,2,3,4,5,6].map(i => (
                                     <div key={i} className="animate-pulse space-y-4">
                                         <div className="aspect-[3/4] bg-gray-100 rounded-3xl" />
@@ -506,7 +506,7 @@ const Category = () => {
                                 </button>
                             </div>
                         ) : (
-                            <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-20">
+                            <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-x-6 gap-y-12">
                                 {currentProducts.map((product) => (
                                     <div 
                                         key={product._id} 

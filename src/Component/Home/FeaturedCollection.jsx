@@ -179,7 +179,7 @@ const FeaturedCollection = () => {
             `}</style>
       {/* ... header ... */}
       <div className="flex items-center justify-between mb-10">
-        <h2 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-500 animate-fadeDown">
+        <h2 className="font-passenger text-2xl md:text-3xl lg:text-4xl font-normal tracking-[0.02em] text-gray-800 animate-fadeDown">
           {sectionTitle}
         </h2>
         <div className="flex items-center gap-4">
@@ -188,7 +188,7 @@ const FeaturedCollection = () => {
             className="text-nowrap flex items-center gap-2 cursor-pointer hover:gap-3 transition-all duration-300 animate-fadeDown group text-gray-600 hover:text-gray-900"
           >
             View More
-            <FaArrowRightLong className="group-hover:translate-x-1 transition-transform" />
+            <FaArrowRightLong className="text-[#d8c29d] group-hover:translate-x-1 transition-transform" />
           </button>
         </div>
       </div>

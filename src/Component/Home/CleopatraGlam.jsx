@@ -51,9 +51,32 @@ const CleopatraGlam = () => {
     }
   };
 
+  // Admin can target a banner two ways: a free-form redirectUrl, or the
+  // structured linkType/linkTarget pair set in Admin > Banners. Only
+  // redirectUrl used to be honoured, so banners configured with a link type
+  // silently did nothing when clicked.
+  const resolveBannerUrl = (banner) => {
+    if (banner?.redirectUrl) return banner.redirectUrl;
+
+    const target = banner?.linkTarget;
+    switch (banner?.linkType) {
+      case "product":
+        return target ? `/product/${target}` : null;
+      case "category":
+        return target ? `/categories?category=${encodeURIComponent(target)}` : null;
+      case "collection":
+        return target ? `/categories?collection=${encodeURIComponent(target)}` : null;
+      case "url":
+        return target || null;
+      default:
+        return null;
+    }
+  };
+
   const handleBannerClick = (banner) => {
-    if (!banner?.redirectUrl) return;
-    let url = banner.redirectUrl;
+    const resolved = resolveBannerUrl(banner);
+    if (!resolved) return;
+    let url = resolved;
     if (banner.promoCode) {
       const separator = url.includes("?") ? "&" : "?";
       url = `${url}${separator}promo=${banner.promoCode}`;
@@ -109,7 +132,7 @@ const CleopatraGlam = () => {
     <div className="max-w-[90%] mx-auto mt-8 md:mt-16">
       {/* Banner Section */}
       {heroData && <div
-        className={`relative group overflow-hidden ${heroData.redirectUrl ? "cursor-pointer" : ""}`}
+        className={`relative group overflow-hidden ${heroBanner && resolveBannerUrl(heroBanner) ? "cursor-pointer" : ""}`}
         onClick={() => heroBanner && handleBannerClick(heroBanner)}
       >
         <img

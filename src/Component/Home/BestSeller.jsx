@@ -10,7 +10,6 @@ import {
 import AOS from "aos";
 import "aos/dist/aos.css";
 import { MdKeyboardArrowLeft, MdKeyboardArrowRight } from "react-icons/md";
-import { FaArrowRightLong } from "react-icons/fa6";
 import { FaTimes } from "react-icons/fa";
 import toast from "react-hot-toast";
 import { useWishlist } from "../Context/WishlistContext";
@@ -150,11 +149,6 @@ const BestSeller = () => {
     }
   };
 
-  // Handle view wishlist
-  const handleViewWishlist = () => {
-    navigate("/wishlist");
-  };
-
   // Handle view more
   const handleViewMore = () => {
     navigate("/categories");
@@ -207,31 +201,37 @@ const BestSeller = () => {
       </div>
 
       {/* Main Content */}
-      <div className="flex flex-col lg:flex-row items-start justify-between gap-2">
+      <div className="flex flex-col lg:flex-row items-stretch justify-between gap-6 lg:gap-8">
         {/* Seasonal Sale — only if admin configured a banner */}
         {saleData && (
-          <div className="w-full lg:w-1/3">
+          <div className="w-full lg:w-[28%] flex">
             <div
-              className={`relative ${saleData.redirectUrl ? "cursor-pointer" : ""}`}
+              className={`relative w-full flex ${saleData.redirectUrl ? "cursor-pointer" : ""}`}
               onClick={() => saleData.redirectUrl && navigate(saleData.redirectUrl)}
             >
               <img
-                className="w-full h-[500px] object-cover"
+                className="w-full h-full min-h-[520px] object-cover"
                 src={saleData.image}
                 alt={saleData.title}
                 data-aos="fade-right"
                 data-aos-delay="200"
               />
               <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 text-white text-center space-y-4">
-                <p className="text-lg font-semibold">{saleData.label}</p>
-                <p className="text-2xl font-bold">{saleData.discount}</p>
-                <p className="text-xl font-bold">{saleData.title}</p>
+                <p className="font-poppins text-xs tracking-[0.3em] uppercase">
+                  {saleData.label}
+                </p>
+                {saleData.discount && (
+                  <p className="font-poppins text-sm tracking-widest">{saleData.discount}</p>
+                )}
+                <p className="font-passenger text-3xl md:text-4xl font-normal">
+                  {saleData.title}
+                </p>
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate(saleData.redirectUrl || "/categories");
                   }}
-                  className="border border-white px-6 py-2 hover:bg-white hover:text-black transition-all duration-300 transform hover:scale-105"
+                  className="font-poppins text-xs tracking-[0.2em] border border-white px-8 py-3 hover:bg-white hover:text-black transition-all duration-300"
                 >
                   {saleData.buttonText}
                 </button>
@@ -241,32 +241,20 @@ const BestSeller = () => {
         )}
 
         {/* Best Seller */}
-        <div className={`w-full ${saleData ? "lg:w-2/3" : ""}`}>
+        <div className={`w-full ${saleData ? "lg:w-[72%]" : ""}`}>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
             <div data-aos="fade-down" data-aos-delay="300">
-              <h2 className="text-xl md:text-2xl lg:text-3xl font-bold">
+              <h2 className="font-passenger text-4xl md:text-5xl font-light tracking-[0.01em] leading-tight text-gray-900">
                 {sectionTitle}
               </h2>
               {sectionSubtitle && (
-                <p className="text-gray-500 mt-2 text-sm">
+                <p className="font-poppins text-gray-400 mt-3 text-sm max-w-sm leading-relaxed">
                   {sectionSubtitle}
                 </p>
               )}
             </div>
 
             <div className="flex items-center gap-6 mt-4 sm:mt-0">
-              {/* View Wishlist Button */}
-              <button
-                onClick={handleViewWishlist}
-                className="text-nowrap flex items-center gap-2 cursor-pointer hover:gap-3 transition-all duration-300 text-gray-600 hover:text-gray-900 group hidden sm:flex"
-                data-aos="fade-down"
-                data-aos-delay="400"
-              >
-                <BsHeart className="text-lg group-hover:scale-110 transition-transform" />
-                View Wishlist
-                <FaArrowRightLong className="group-hover:translate-x-1 transition-transform" />
-              </button>
-
               {/* Slider Pagination */}
               <div
                 className="flex items-center gap-4"
@@ -275,25 +263,25 @@ const BestSeller = () => {
               >
                 <button
                   onClick={prevSlide}
-                  className="w-10 h-10 flex items-center justify-center transition-colors hover:bg-gray-100 rounded-full"
+                  className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-[#C19A6B] transition-colors"
                 >
-                  <MdKeyboardArrowLeft className="text-xl" />
+                  <MdKeyboardArrowLeft className="text-2xl" />
                 </button>
-                <span className="text-sm font-medium">
-                  {currentSlide + 1}/{totalSlides}
+                <span className="font-poppins text-sm text-gray-700 tabular-nums">
+                  {currentSlide + 1} / {totalSlides}
                 </span>
                 <button
                   onClick={nextSlide}
-                  className="w-10 h-10 flex items-center justify-center transition-colors hover:bg-gray-100 rounded-full"
+                  className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-[#C19A6B] transition-colors"
                 >
-                  <MdKeyboardArrowRight className="text-xl" />
+                  <MdKeyboardArrowRight className="text-2xl" />
                 </button>
               </div>
             </div>
           </div>
 
           {/* Products Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-2">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
             {visibleProducts.map((product, index) => {
               const isInWishlistItem = isInWishlist(product.id);
 
@@ -308,10 +296,10 @@ const BestSeller = () => {
                   data-aos-delay={index * 100 + 500}
                 >
                   {/* Image Container */}
-                  <div className="relative overflow-hidden bg-gray-100">
+                  <div className="relative overflow-hidden bg-[#f5f3f0]">
                     {/* Main Image */}
                     <img
-                      className={`w-full h-80 object-cover transition-opacity duration-500 ${hoveredCard === index ? "opacity-0" : "opacity-100"
+                      className={`w-full aspect-[4/5] object-cover transition-opacity duration-500 ${hoveredCard === index ? "opacity-0" : "opacity-100"
                         }`}
                       src={product.image}
                       alt={product.title}
@@ -319,7 +307,7 @@ const BestSeller = () => {
 
                     {/* Angle Image - Shows on hover */}
                     <img
-                      className={`absolute top-0 left-0 w-full h-80 object-cover transition-opacity duration-500 ${hoveredCard === index ? "opacity-100" : "opacity-0"
+                      className={`absolute top-0 left-0 w-full h-full object-cover transition-opacity duration-500 ${hoveredCard === index ? "opacity-100" : "opacity-0"
                         }`}
                       src={product.angleImage}
                       alt={`${product.title} - alternate angle`}
@@ -411,8 +399,8 @@ const BestSeller = () => {
                   {/* Product Info */}
                   <div className="mt-4">
                     <h3
-                      className={`text-lg font-semibold mb-2 transition-colors duration-300 ${hoveredCard === index
-                          ? "text-orange-800"
+                      className={`font-poppins text-sm md:text-base font-medium mb-2 transition-colors duration-300 ${hoveredCard === index
+                          ? "text-[#C19A6B]"
                           : "text-gray-900"
                         }`}
                     >
@@ -421,17 +409,17 @@ const BestSeller = () => {
                     <div className="flex items-center gap-2">
                       {product.originalPrice ? (
                         <>
-                          <span className="text-gray-600 font-bold flex items-center gap-1">
+                          <span className="font-poppins text-sm text-gray-500 font-normal flex items-center">
                             <BsCurrencyRupee />
                             {product.price}
                           </span>
-                          <span className="text-gray-400 line-through text-sm flex items-center gap-1">
+                          <span className="font-poppins text-gray-300 line-through text-xs flex items-center">
                             <BsCurrencyRupee />
                             {product.originalPrice}
                           </span>
                         </>
                       ) : (
-                        <span className="text-gray-600 font-bold flex items-center gap-1">
+                        <span className="font-poppins text-sm text-gray-500 font-normal flex items-center">
                           <BsCurrencyRupee />
                           {product.price}
                         </span>

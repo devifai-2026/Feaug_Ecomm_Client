@@ -7,12 +7,20 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        // Poppins is the only family used across the UI. Every alias resolves
-        // to it so `font-sans`, `font-serif` and `font-poppins` cannot drift.
+        // Two families now. Poppins remains the default for body copy —
+        // `font-sans` and the bare `html` rule still resolve to it, so
+        // untouched components keep rendering exactly as before.
         'poppins': ['"Poppins"', 'sans-serif'],
         'sans': ['"Poppins"', 'sans-serif'],
-        'serif': ['"Poppins"', 'sans-serif'],
         'mono': ['"Poppins"', 'sans-serif'],
+
+        // Passenger Display is the brand/display face: the FEAUAG wordmark,
+        // headings, and anything that should read as a title. `font-serif`
+        // points here too, since the old alias-everything-to-Poppins setup
+        // left it unused.
+        'passenger': ['"Passenger Display"', '"Poppins"', 'sans-serif'],
+        'display': ['"Passenger Display"', '"Poppins"', 'sans-serif'],
+        'serif': ['"Passenger Display"', '"Poppins"', 'sans-serif'],
       },
   },
   },

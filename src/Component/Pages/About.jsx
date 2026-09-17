@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import bannerApi from "../../apis/bannerApi";
+import settingsApi from "../../apis/settingsApi";
 import placeholder from "../../assets/placeholder.svg";
 
 const About = () => {
@@ -9,6 +10,21 @@ const About = () => {
   // Managed in Admin > Banners (page "about", positions "top" / "bottom")
   const [topBanner, setTopBanner] = useState(null);
   const [bottomBanner, setBottomBanner] = useState(null);
+  const [journeyHeading, setJourneyHeading] = useState("Our Journey");
+  const [journeyParagraphs, setJourneyParagraphs] = useState([]);
+  const [journeyEnabled, setJourneyEnabled] = useState(true);
+  const [craftHeading, setCraftHeading] = useState("Craftmanship");
+  const [craftIntro, setCraftIntro] = useState("");
+  const [craftBlocks, setCraftBlocks] = useState([]);
+  const [craftEnabled, setCraftEnabled] = useState(true);
+  const [valuesHeading, setValuesHeading] = useState("Company Values");
+  const [valuesItems, setValuesItems] = useState([]);
+  const [valuesEnabled, setValuesEnabled] = useState(true);
+  const [ctaHeading, setCtaHeading] = useState("Let's Work with Us!");
+  const [ctaSubtext, setCtaSubtext] = useState("");
+  const [ctaButtonText, setCtaButtonText] = useState("Work With Us");
+  const [ctaLink, setCtaLink] = useState("/contact");
+  const [ctaEnabled, setCtaEnabled] = useState(true);
 
   useEffect(() => {
     const primaryImage = (banners) => {
@@ -32,269 +48,203 @@ const About = () => {
       onSuccess: (res) => setBottomBanner(primaryImage(res.data?.banners)),
       onError: () => setBottomBanner(null),
     });
-  }, []);
 
-  const values = [
-    {
-      title: "Excellence",
-      content:
-        "Our artisans are the true guardians of our craft. With years of experience and a profound passion for their work, they bring each design to life with precision and artistry.",
-    },
-    {
-      title: "Integrity",
-      content:
-        "Integrity is the cornerstone of our business. We operate with transparency, honesty, and fairness in all our interactions—with our customers, partners, and within our team.",
-    },
-    {
-      title: "Artistry",
-      content:
-        "We celebrate the artistry of fine jewelry. Our creations are not just accessories; they are works of art that embody creativity and passion.",
-    },
-    {
-      title: "Customer-Centric",
-      content:
-        "Our customers are at the heart of everything we do. We listen to your needs, understand your desires, and strive to exceed your expectations.",
-    },
-    {
-      title: "Ethical Sourcing",
-      content:
-        "We are committed to responsible and ethical sourcing of materials. Our dedication to sustainability and ethical practices ensures that our jewelry reflects beauty and respect.",
-    },
-    {
-      title: "Personalization",
-      content:
-        "We embrace customization and personalization, allowing you to create pieces that reflect your individuality and commemorate your most cherished moments.",
-    },
-  ];
+    // "Our Journey" copy is admin-managed under Settings.
+    settingsApi.getPublicSettings({
+      onSuccess: (res) => {
+        const j = res?.data?.settings?.aboutJourney;
+        if (!j) return;
+        if (j.heading) setJourneyHeading(j.heading);
+        if (Array.isArray(j.paragraphs) && j.paragraphs.length) {
+          setJourneyParagraphs(j.paragraphs);
+        }
+        if (typeof j.enabled === "boolean") setJourneyEnabled(j.enabled);
+
+        const c = res?.data?.settings?.aboutCraftsmanship;
+        if (!c) return;
+        if (c.heading) setCraftHeading(c.heading);
+        if (c.intro) setCraftIntro(c.intro);
+        if (Array.isArray(c.blocks) && c.blocks.length) setCraftBlocks(c.blocks);
+        if (typeof c.enabled === "boolean") setCraftEnabled(c.enabled);
+
+        const v = res?.data?.settings?.aboutValues;
+        if (!v) return;
+        if (v.heading) setValuesHeading(v.heading);
+        if (Array.isArray(v.items) && v.items.length) setValuesItems(v.items);
+        if (typeof v.enabled === "boolean") setValuesEnabled(v.enabled);
+
+        const cta = res?.data?.settings?.aboutCta;
+        if (!cta) return;
+        if (cta.heading) setCtaHeading(cta.heading);
+        setCtaSubtext(cta.subtext || "");
+        if (cta.buttonText) setCtaButtonText(cta.buttonText);
+        if (cta.buttonLink) setCtaLink(cta.buttonLink);
+        if (typeof cta.enabled === "boolean") setCtaEnabled(cta.enabled);
+      },
+      onError: () => {},
+    });
+  }, []);
 
   return (
     <div className="bg-white">
       {/* Hero Section */}
-      <section className="pt-24 pb-20 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-3xl mx-auto text-center">
-          <p className="uppercase tracking-[0.35rem] text-[#C19A6B] text-xs font-light mb-6">
+      <section className="pt-32 pb-28 px-6 sm:px-8 lg:px-12">
+        <div className="max-w-5xl mx-auto text-center">
+          <p className="font-poppins uppercase tracking-[0.45em] text-[#B99A6B] text-[11px] font-medium mb-20">
             About Us
           </p>
-          <div className="w-12 h-[1px] bg-[#C19A6B] mx-auto mb-10"></div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-light tracking-wide leading-tight text-gray-900">
-            Craftsmanship Meets
-            <br />
-            Timeless Elegance
+          <h1 className="font-passenger text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-normal tracking-[0.005em] leading-[1.25] text-gray-900">
+            Craftsmanship Meets Timeless Elegance
           </h1>
-          <p className="mt-8 text-gray-500 text-sm sm:text-base leading-relaxed max-w-xl mx-auto font-light">
+          <p className="font-poppins mt-20 text-gray-900 text-sm sm:text-base leading-[1.8] max-w-4xl mx-auto font-normal">
             We are not just a jewelry brand; we are the storytellers of your most
             cherished moments, the keepers of your milestones, and the creators
-            of enduring beauty.
+            of enduring beauty. Welcome to{" "}
+            <span className="tracking-[0.12em]">FEAUAG</span>, where exquisite
+            craftsmanship meets timeless elegance.
           </p>
         </div>
       </section>
 
-      {/* Top Banner - Full Bleed */}
-      <section className="relative w-full">
-        <img
-          className="w-full h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[80vh] object-cover"
-          src={topBanner || placeholder}
-          alt="About us banner"
-          onError={(e) => { e.target.src = placeholder; }}
-        />
-        <div className="absolute inset-0 bg-black/10"></div>
-      </section>
-
-      {/* Our Story - 2 Column Layout */}
-      <section className="py-20 md:py-32 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-16 lg:gap-24">
-          {/* Left - Text */}
-          <div className="lg:w-3/5 space-y-6">
-            <p className="uppercase tracking-[0.35rem] text-[#C19A6B] text-xs font-light">
-              Our Journey
-            </p>
-            <div className="w-12 h-[1px] bg-[#C19A6B] mb-4"></div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-light tracking-wide text-gray-900">
-              A Legacy of Passion
-            </h2>
-            <div className="space-y-5 text-gray-500 text-sm sm:text-base leading-relaxed font-light">
-              <p>
-                The journey of Axels is a tale of relentless passion and
-                unwavering dedication. It began with a vision—a vision to
-                redefine luxury, to make it more than just a material possession,
-                but a tangible expression of the heart's deepest emotions.
-              </p>
-              <p>
-                Founded by a team of artisans, designers, and dreamers, Axels
-                came to life as a response to the impersonal nature of
-                mass-produced jewelry. We recognized the need for jewelry that
-                tells a story, jewelry that becomes a part of your life's
-                narrative.
-              </p>
-              <p>
-                From our humble beginnings, we embarked on a path of discovery,
-                craftsmanship, and creativity. Our ateliers became the canvas
-                where ideas turned into reality, where raw materials transformed
-                into treasures, and where every piece was imbued with a touch of
-                artistry.
-              </p>
-              <p>
-                Over the years, Axels has become a name synonymous with grace and
-                sophistication. Our jewelry has graced the most intimate moments
-                in people's lives—engagements, weddings, anniversaries, and more.
-              </p>
-              <p>
-                Today, as we look back on our journey, we remain humbled by the
-                love and support we've received. We continue to explore new
-                horizons and create jewelry that is not just beautiful but
-                meaningful.
-              </p>
-            </div>
-          </div>
-
-          {/* Right - Decorative */}
-          <div className="lg:w-2/5 flex items-center justify-center">
-            <div className="relative w-full max-w-sm">
-              <div className="w-full aspect-[3/4] bg-stone-100 border border-stone-200"></div>
-              <div className="absolute -top-4 -left-4 w-full aspect-[3/4] border border-[#C19A6B]/40"></div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center px-8">
-                  <p className="text-6xl md:text-7xl font-light text-[#C19A6B]/30">
-                    Est.
-                  </p>
-                  <p className="text-5xl md:text-6xl font-light text-[#C19A6B]/50 mt-1">
-                    2024
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Top Banner — inset, not full bleed (matches the design) */}
+      <section className="relative w-[70%] mx-auto">
+        <div className="relative overflow-hidden">
+          <img
+            className="w-full h-[45vh] sm:h-[55vh] md:h-[60vh] lg:h-[65vh] object-cover"
+            src={topBanner || placeholder}
+            alt="About us banner"
+            onError={(e) => { e.target.src = placeholder; }}
+          />
+          <div className="absolute inset-0 bg-black/10"></div>
         </div>
       </section>
 
-      {/* Craftsmanship Section */}
-      <section className="bg-stone-50 py-20 md:py-32 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="uppercase tracking-[0.35rem] text-[#C19A6B] text-xs font-light mb-6">
-              Our Craft
-            </p>
-            <div className="w-12 h-[1px] bg-[#C19A6B] mx-auto mb-10"></div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-light tracking-wide text-gray-900">
-              The Art of Fine Jewelry
-            </h2>
-            <p className="mt-6 text-gray-500 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto font-light">
-              At Axels, craftsmanship is not just a skill; it's an art form. We
-              believe that every piece of jewelry should be a masterpiece,
-              meticulously crafted to stand the test of time.
-            </p>
-          </div>
+      {/* Our Journey — heading left, copy right. No imagery by design. */}
+      {journeyEnabled && (
+        <section className="py-20 md:py-32 px-6 sm:px-8 lg:px-12">
+          <div className="max-w-6xl mx-auto flex flex-col lg:flex-row gap-12 lg:gap-24">
+            {/* Left — heading only */}
+            <div className="lg:w-2/5">
+              <h2 className="font-passenger text-4xl md:text-5xl font-normal tracking-[0.01em] text-gray-900">
+                {journeyHeading}
+              </h2>
+            </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-14">
-            {[
-              {
-                title: "The Artisans",
-                text: "Our artisans are the true guardians of our craft. With years of experience and a profound passion for their work, they bring each design to life with precision and artistry. Their attention to detail ensures that every facet sparkles brilliantly.",
-              },
-              {
-                title: "Uncompromising Quality",
-                text: "We source only the finest materials. From ethically-sourced diamonds and gemstones to high-quality metals, we spare no effort in ensuring that each component meets the highest standards of quality.",
-              },
-              {
-                title: "Time-Honored Techniques",
-                text: "While we embrace innovation and contemporary design, we also hold onto time-honored jewelry-making techniques. This blend of old and new gives our jewelry a timeless quality, cherished for generations.",
-              },
-              {
-                title: "Customization",
-                text: "We offer customization and personalization options, allowing you to create a piece that is uniquely yours. Whether it's engraving a special date or choosing a specific gemstone, our artisans bring your vision to life.",
-              },
-            ].map((item, index) => (
-              <div
-                key={index}
-                className="group p-8 bg-white border border-stone-200 hover:border-[#C19A6B]/40 transition-colors duration-500"
-              >
-                <div className="w-8 h-[1px] bg-[#C19A6B] mb-6 group-hover:w-12 transition-all duration-500"></div>
-                <h3 className="text-lg font-light tracking-wide text-gray-900 mb-4">
-                  {item.title}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed font-light">
-                  {item.text}
-                </p>
+            {/* Right — narrative */}
+            <div className="lg:w-3/5 space-y-6 font-poppins text-gray-800 text-sm sm:text-base leading-[1.75]">
+              {journeyParagraphs.map((para, i) => (
+                <p key={i}>{para}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Craftsmanship — divider, then heading left / copy right */}
+      {craftEnabled && (
+        <section className="px-6 sm:px-8 lg:px-12">
+          <div className="max-w-6xl mx-auto">
+            {/* Divider separating this from Our Journey */}
+            <hr className="border-gray-200" />
+
+            <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 py-20 md:py-28">
+              {/* Left — heading only */}
+              <div className="lg:w-2/5">
+                <h2 className="font-passenger text-4xl md:text-5xl font-normal tracking-[0.01em] text-gray-900">
+                  {craftHeading}
+                </h2>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* Bottom Banner - Full Bleed with Overlay */}
-      <section className="relative w-full">
+              {/* Right — intro then labelled blocks */}
+              <div className="lg:w-3/5 space-y-6 font-poppins text-gray-800 text-sm sm:text-base leading-[1.75]">
+                {craftIntro && <p>{craftIntro}</p>}
+                {craftBlocks.map((block, i) => (
+                  <div key={i}>
+                    {block.label && (
+                      <p className="font-semibold text-gray-900">{block.label}</p>
+                    )}
+                    <p>{block.body}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Bottom Banner — inset 15% each side, image only (admin-managed) */}
+      <section className="relative w-[70%] mx-auto pb-20 md:pb-28">
         <img
-          className="w-full h-[50vh] sm:h-[60vh] md:h-[70vh] object-cover"
+          className="w-full h-[45vh] sm:h-[55vh] md:h-[60vh] object-cover"
           src={bottomBanner || placeholder}
           alt="Craftsmanship showcase"
           onError={(e) => { e.target.src = placeholder; }}
         />
-        <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-          <div className="text-center px-6">
-            <p className="text-white/80 uppercase tracking-[0.4rem] text-xs font-light mb-4">
-              Quality Assurance
-            </p>
-            <h3 className="text-white text-2xl sm:text-3xl md:text-4xl font-light tracking-wide">
-              Crafted to Perfection
-            </h3>
-          </div>
-        </div>
       </section>
 
-      {/* Values Section - Grid */}
-      <section className="py-20 md:py-32 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-6xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="uppercase tracking-[0.35rem] text-[#C19A6B] text-xs font-light mb-6">
-              What We Stand For
-            </p>
-            <div className="w-12 h-[1px] bg-[#C19A6B] mx-auto mb-10"></div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-light tracking-wide text-gray-900">
-              Our Values
-            </h2>
-          </div>
+      {/* Company Values — divider, heading left, accent-barred blocks right */}
+      {valuesEnabled && (
+        <section className="px-6 sm:px-8 lg:px-12">
+          <div className="max-w-6xl mx-auto">
+            <hr className="border-gray-200" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-            {values.map((value, index) => (
-              <div
-                key={index}
-                className="group text-center px-6 py-10 border border-transparent hover:border-stone-200 transition-all duration-500"
-              >
-                <div className="w-10 h-10 mx-auto mb-6 border border-[#C19A6B]/40 rounded-full flex items-center justify-center">
-                  <span className="text-[#C19A6B] text-sm font-light">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="text-base font-light tracking-wider uppercase text-gray-900 mb-4">
-                  {value.title}
-                </h3>
-                <p className="text-gray-500 text-sm leading-relaxed font-light">
-                  {value.content}
-                </p>
+            <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 py-20 md:py-28">
+              {/* Left — heading only */}
+              <div className="lg:w-2/5">
+                <h2 className="font-passenger text-4xl md:text-5xl font-normal tracking-[0.01em] text-gray-900">
+                  {valuesHeading}
+                </h2>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* CTA Section */}
-      <section className="py-20 md:py-28 px-6 sm:px-8 lg:px-12 bg-stone-50">
-        <div className="max-w-2xl mx-auto text-center">
-          <div className="w-12 h-[1px] bg-[#C19A6B] mx-auto mb-10"></div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-light tracking-wide text-gray-900">
-            Let's Create Together
-          </h2>
-          <p className="mt-6 text-gray-500 text-sm sm:text-base font-light leading-relaxed">
-            Ready to bring your vision to life? We'd love to hear from you.
-          </p>
-          <button
-            onClick={() => navigate("/contact")}
-            className="mt-10 uppercase tracking-[0.2rem] text-xs font-light px-12 py-4 bg-[#C19A6B] text-white hover:bg-[#a8845a] transition-colors duration-500"
-          >
-            Get in Touch
-          </button>
-        </div>
-      </section>
+              {/* Right — each value carries a gold rule on its left edge */}
+              <div className="lg:w-3/5 space-y-10">
+                {valuesItems.map((item, i) => (
+                  <div key={i}>
+                    {/* Short rule beside the title only — it does not run the
+                        full height of the block. */}
+                    <div className="flex items-center gap-4 mb-3">
+                      <span className="w-[2px] h-5 bg-[#C19A6B] flex-shrink-0" />
+                      <h3 className="font-poppins text-base font-semibold text-gray-900">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="font-poppins text-gray-800 text-sm sm:text-base leading-[1.75] pl-6">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Closing CTA — bordered top and bottom, centred (matches the design) */}
+      {ctaEnabled && (
+        <section className="px-6 sm:px-8 lg:px-12">
+          <div className="max-w-6xl mx-auto">
+            <hr className="border-gray-200" />
+            <div className="text-center py-20 md:py-24">
+              <h2 className="font-passenger text-4xl md:text-5xl font-normal tracking-[0.01em] text-gray-900">
+                {ctaHeading}
+              </h2>
+              {ctaSubtext && (
+                <p className="font-poppins mt-5 text-gray-600 text-sm sm:text-base">
+                  {ctaSubtext}
+                </p>
+              )}
+              <button
+                onClick={() => navigate(ctaLink || "/contact")}
+                className="font-poppins mt-8 uppercase tracking-[0.15em] text-xs font-medium px-10 py-4 border border-gray-900 text-gray-900 hover:bg-gray-900 hover:text-white transition-colors duration-300"
+              >
+                {ctaButtonText}
+              </button>
+            </div>
+            <hr className="border-gray-200" />
+          </div>
+        </section>
+      )}
+
     </div>
   );
 };
